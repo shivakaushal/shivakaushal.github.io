@@ -880,6 +880,14 @@
       border-color:#86b7fe; box-shadow:0 0 0 .25rem rgba(13,110,253,.25);
     }
     .control-label { color:#adb5bd; font-size:.75rem; }
+    .past-days-toggle {
+      width:100%; min-height:44px; margin-top:.5rem; padding:.5rem .75rem;
+      border:1px solid #495057; border-radius:.375rem; background:#343a40;
+      color:#dee2e6; font-weight:600; cursor:pointer;
+    }
+    .past-days-toggle[aria-pressed="true"] {
+      background:#0d6efd; border-color:#0d6efd; color:#fff;
+    }
     .next-card {
       background:#0c346b; border:1px solid #084298; border-radius:.375rem; color:#e7f1ff;
       box-shadow:0 .5rem 1rem rgba(0,0,0,.15);
@@ -1057,6 +1065,9 @@
           </select>
         </div>
       </div>
+      <button id="showPastDays" class="past-days-toggle" type="button" aria-pressed="false">
+        Show past days: Off
+      </button>
     </div>
 
     <section class="next-card" aria-live="polite">
@@ -1591,6 +1602,19 @@
   const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const key = id => "japan-plan-v1:" + id;
   const isChecked = id => localStorage.getItem(key(id)) === "1";
+  const showPastDaysKey = "japan-plan-ui:show-past-days";
+  let showPastDays = localStorage.getItem(showPastDaysKey) === "1";
+  const showPastDaysButton = document.getElementById("showPastDays");
+  const dateForDay = day => new Date(2026, 11, Number(day.date.replace(/\D/g,"")));
+  const isPastDay = day => {
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    return dateForDay(day) < today;
+  };
+  const updatePastDaysToggle = () => {
+    showPastDaysButton.setAttribute("aria-pressed",String(showPastDays));
+    showPastDaysButton.textContent=`Show past days: ${showPastDays?"On":"Off"}`;
+  };
   const googleRoutes = [
     {
       label:"WHOLE TRIP — Tokyo → Takayama → Kyoto → Hiroshima → Osaka",
@@ -2051,16 +2075,29 @@
   let activeFilter="all";
   function filterDays(){
     const q=document.getElementById("search").value.trim().toLowerCase();
+    const selectedId=document.getElementById("datePicker").value;
     let shown=0;
     document.querySelectorAll(".day").forEach(day=>{
+      const dayData=days.find(item=>item.id===day.id);
       const matchesText=!q || day.dataset.search.includes(q);
       const matchesFilter=activeFilter==="all" || day.dataset.city.includes(activeFilter);
-      const show=matchesText && matchesFilter;
+      const matchesDate=showPastDays || !isPastDay(dayData) || day.id===selectedId;
+      const show=matchesText && matchesFilter && matchesDate;
       day.classList.toggle("hide",!show);
       if(show) { shown++; if(q) { day.classList.add("open"); day.querySelector(".day-head").setAttribute("aria-expanded","true"); } }
     });
-    document.getElementById("noResult").style.display=shown?"none":"block";
+    const noResult=document.getElementById("noResult");
+    noResult.style.display=shown?"none":"block";
+    noResult.textContent=!showPastDays && !q && activeFilter==="all" && days.every(isPastDay)
+      ? "All itinerary days are in the past. Turn on “Show past days” to view them."
+      : "No matching steps. Clear search or choose “All.”";
   }
+  showPastDaysButton.addEventListener("click",()=>{
+    showPastDays=!showPastDays;
+    localStorage.setItem(showPastDaysKey,showPastDays?"1":"0");
+    updatePastDaysToggle();
+    filterDays();
+  });
   document.getElementById("search").addEventListener("input",filterDays);
   document.getElementById("cityFilter").addEventListener("change",event=>{
     activeFilter=event.target.value;
@@ -2098,11 +2135,12 @@
     const now=new Date(), target=days.find(d=>{
       const dayNo=Number(d.date.replace(/\D/g,""));
       return now.getFullYear()===2026 && now.getMonth()===11 && now.getDate()===dayNo;
-    }) || days[0];
+    }) || days.find(day=>!isPastDay(day)) || days[days.length-1];
     setAllDays(false);
+    document.getElementById("datePicker").value=target.id;
+    filterDays();
     const el=document.getElementById(target.id); el.classList.add("open");
     el.querySelector(".day-head").setAttribute("aria-expanded","true");
-    document.getElementById("datePicker").value=target.id;
     selectRouteForTripDay(target.id);
     el.scrollIntoView({behavior:"smooth",block:"start"});
   });
@@ -2113,7 +2151,7 @@
     updateProgress(); updatePack(); updateApps(); updateUtilities();
   });
 
-  renderDays(); updatePack();
+  renderDays(); updatePack(); updatePastDaysToggle(); filterDays();
   if(location.hash){
     const el=document.querySelector(location.hash);
     if(el?.classList.contains("day")){ el.classList.add("open"); el.querySelector(".day-head").setAttribute("aria-expanded","true"); }
