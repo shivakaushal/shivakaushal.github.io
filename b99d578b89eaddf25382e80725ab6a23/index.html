@@ -1,0 +1,2144 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#0a0f17">
+  <title>Japan Plan — Dec 9–20, 2026</title>
+  <style>
+    :root {
+      --paper:#f7f5ef; --card:#fff; --ink:#192229; --muted:#66717a;
+      --red:#a62d3b; --red2:#f8ecee; --blue:#195b7d; --blue2:#eaf2f7;
+      --green:#246b4a; --green2:#eaf5ef; --gold:#a66a00; --gold2:#fff7df;
+      --line:#d9dfe2; --shadow:0 4px 18px rgba(25,34,41,.08);
+      --radius:16px; --safe:env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; color:var(--ink); background:var(--paper);
+      font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      -webkit-text-size-adjust:100%;
+    }
+    button,input { font:inherit; }
+    a { color:var(--blue); }
+    .top {
+      padding:28px 18px 18px; color:#fff;
+      background:linear-gradient(135deg,#8d2230,#be4a54 62%,#d17a5f);
+    }
+    .top h1 { margin:0; font-size:27px; line-height:1.12; letter-spacing:-.5px; }
+    .top p { margin:8px 0 0; color:#ffecee; font-size:14px; }
+    .wrap { max-width:760px; margin:auto; }
+    main { padding:14px 12px calc(92px + var(--safe)); }
+    .controls { position:sticky; top:0; z-index:10; margin:0 -12px; padding:10px 12px; background:rgba(247,245,239,.96); backdrop-filter:blur(12px); border-bottom:1px solid rgba(217,223,226,.75); }
+    .search {
+      width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:12px;
+      background:#fff; color:var(--ink); outline:none;
+    }
+    .search:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(25,91,125,.12); }
+    .quick { display:flex; gap:7px; overflow-x:auto; padding:9px 0 1px; scrollbar-width:none; }
+    .quick::-webkit-scrollbar { display:none; }
+    .chip, .btn {
+      appearance:none; border:1px solid var(--line); border-radius:999px; background:#fff;
+      color:var(--ink); padding:8px 11px; white-space:nowrap; cursor:pointer; font-weight:650; font-size:13px;
+    }
+    .chip.active { color:#fff; background:var(--blue); border-color:var(--blue); }
+    .btn { border-radius:11px; background:var(--ink); color:#fff; border-color:var(--ink); }
+    .btn.light { background:#fff; color:var(--ink); border-color:var(--line); }
+    .critical { display:grid; gap:9px; margin:13px 0; }
+    .alert {
+      border-left:5px solid var(--red); background:var(--red2); border-radius:12px;
+      padding:12px 13px; font-size:14px;
+    }
+    .alert strong { display:block; margin-bottom:3px; color:var(--red); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); margin:12px 0; overflow:hidden; }
+    .day-head {
+      width:100%; text-align:left; display:flex; align-items:flex-start; gap:11px;
+      padding:15px; border:0; background:#fff; color:var(--ink); cursor:pointer;
+    }
+    .day-head:active { background:#fafafa; }
+    .datebox {
+      flex:0 0 47px; border-radius:12px; background:var(--blue2); color:var(--blue);
+      text-align:center; padding:6px 3px; line-height:1.05;
+    }
+    .datebox b { display:block; font-size:21px; }
+    .datebox span { font-size:11px; font-weight:800; letter-spacing:.8px; }
+    .head-copy { flex:1; min-width:0; }
+    .head-copy h2 { margin:0; font-size:17px; line-height:1.23; }
+    .head-copy p { margin:4px 0 0; color:var(--muted); font-size:13px; line-height:1.35; }
+    .chev { font-size:20px; color:var(--muted); padding-top:9px; transition:transform .2s; }
+    .day.open .chev { transform:rotate(90deg); }
+    .day-body { display:none; border-top:1px solid var(--line); }
+    .day.open .day-body { display:block; }
+    .progress { height:4px; background:#edf0f1; }
+    .progress span { display:block; height:100%; width:0; background:var(--green); transition:width .25s; }
+    .rows { padding:5px 14px 8px; }
+    .row {
+      display:grid; grid-template-columns:66px 26px 1fr; gap:7px; align-items:start;
+      padding:10px 0; border-bottom:1px solid #edf0f1;
+    }
+    .row:last-child { border-bottom:0; }
+    .time { color:var(--blue); font-weight:800; font-size:13px; line-height:1.35; }
+    .check { width:22px; height:22px; accent-color:var(--green); margin:0; }
+    .activity { font-size:14px; line-height:1.42; }
+    .maps { display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+    .map-link {
+      display:inline-flex; align-items:center; gap:4px; min-height:29px;
+      padding:4px 8px; border:1px solid #bfd0da; border-radius:8px;
+      background:var(--blue2); color:var(--blue); font-size:11px; font-weight:750;
+      text-decoration:none; -webkit-tap-highlight-color:transparent;
+    }
+    .map-link:active { transform:translateY(1px); background:#dceaf1; }
+    .map-frame {
+      width:100%; height:390px; margin-top:10px; border:1px solid var(--line);
+      border-radius:12px; background:#edf0f1; overflow:hidden;
+    }
+    .map-frame iframe { width:100%; height:100%; border:0; }
+    .map-select {
+      width:100%; margin-top:10px; padding:11px 12px; border:1px solid var(--line);
+      border-radius:10px; background:#fff; color:var(--ink); font:inherit; font-weight:650;
+    }
+    .row:has(input:checked) .activity { color:#8a9297; text-decoration:line-through; text-decoration-thickness:1px; }
+    .note { margin:10px 14px 14px; padding:11px 12px; border-radius:12px; background:var(--gold2); border:1px solid #ead59b; font-size:13px; }
+    .note b { color:var(--gold); display:block; margin-bottom:2px; }
+    .section { padding:16px; }
+    .section h2 { margin:0 0 5px; font-size:20px; }
+    .section > p { margin:0 0 12px; color:var(--muted); font-size:14px; }
+    details { border-top:1px solid var(--line); padding:11px 0; }
+    details:first-of-type { border-top:0; }
+    summary { cursor:pointer; font-weight:750; }
+    .mini-grid { display:grid; gap:9px; margin-top:10px; }
+    .mini {
+      padding:10px 11px; background:var(--blue2); border-radius:10px; font-size:13px;
+    }
+    .mini b { display:block; color:var(--blue); margin-bottom:2px; }
+    .pack { display:grid; gap:0; }
+    .pack label { display:flex; gap:9px; align-items:flex-start; padding:9px 0; border-bottom:1px solid #edf0f1; font-size:14px; }
+    .pack label:last-child { border-bottom:0; }
+    .tag {
+      display:inline-block; padding:2px 7px; border-radius:999px; background:var(--green2);
+      color:var(--green); font-size:11px; font-weight:800; margin-left:4px;
+    }
+    .no-result { display:none; padding:20px; text-align:center; color:var(--muted); }
+    .hide { display:none !important; }
+    .bottom {
+      position:fixed; left:0; right:0; bottom:0; z-index:20;
+      padding:10px max(12px, env(safe-area-inset-left)) calc(10px + var(--safe));
+      display:flex; gap:8px; justify-content:center;
+      background:rgba(255,255,255,.96); border-top:1px solid var(--line); backdrop-filter:blur(12px);
+    }
+    .bottom button { flex:1; max-width:180px; }
+    .status { text-align:center; color:var(--muted); font-size:12px; padding:12px 0 2px; }
+    .route-list { padding-left:18px; margin:8px 0 0; }
+    .route-list li { margin:7px 0; font-size:14px; }
+    mark { background:#ffe28a; color:inherit; padding:0 2px; border-radius:3px; }
+    /* Flat mobile-app treatment */
+    :root {
+      --paper:#f2f2f7; --card:#fff; --ink:#111318; --muted:#6b7280;
+      --red:#c9354c; --red2:#fff1f3; --blue:#1769aa; --blue2:#edf5fc;
+      --green:#16805c; --green2:#ebf7f1; --gold:#936100; --gold2:#fff8df;
+      --line:#e5e7eb; --radius:10px;
+    }
+    body { letter-spacing:-.1px; background:var(--paper); }
+    .top {
+      padding:calc(22px + env(safe-area-inset-top, 0px)) 16px 15px;
+      background:#111318; color:#fff; border-bottom:1px solid #111318;
+    }
+    .top h1 { font-size:23px; letter-spacing:-.45px; }
+    .top p { margin-top:5px; color:#c9ced6; font-size:12px; font-weight:650; }
+    main { padding:0 0 calc(76px + var(--safe)); }
+    .controls {
+      top:0; margin:0; padding:10px 12px 8px;
+      background:#fff; border-bottom:1px solid var(--line); backdrop-filter:none;
+    }
+    .search {
+      padding:10px 12px; border:0; border-radius:9px; background:#f1f2f4;
+      box-shadow:none;
+    }
+    .search:focus { border:0; box-shadow:inset 0 0 0 2px var(--blue); }
+    .controls > .status { padding-top:6px !important; color:#747b86; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.7px; }
+    .map-select {
+      margin-top:4px; padding:9px 11px; border:0; border-radius:8px;
+      background:#f1f2f4; font-size:14px;
+    }
+    .quick {
+      gap:0; padding:8px 0 0; background:#fff;
+    }
+    .chip {
+      border:0; border-right:1px solid #dfe2e7; border-radius:0; background:#f1f2f4;
+      padding:7px 11px; color:#5c6470; font-size:12px;
+    }
+    .chip:first-child { border-radius:8px 0 0 8px; }
+    .chip:last-child { border-radius:0 8px 8px 0; border-right:0; }
+    .chip.active { color:var(--blue); background:#e7f1fa; }
+    .critical { gap:1px; margin:0; background:var(--line); grid-template-columns:1fr; }
+    .alert {
+      border:0; border-radius:0; padding:11px 14px; background:#fff;
+      font-size:12.5px; line-height:1.35;
+    }
+    .alert strong { margin:0 0 2px; font-size:11px; letter-spacing:.65px; }
+    .card {
+      margin:10px 0; border:0; border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line); border-radius:0; box-shadow:none;
+    }
+    .day { margin:0; border-top:0; border-bottom:1px solid var(--line); }
+    .day-head { padding:13px 14px; gap:11px; align-items:center; }
+    .day-head:active { background:#f7f7f8; }
+    .datebox {
+      flex-basis:42px; border-radius:8px; background:#f0f3f6; color:#27313a; padding:5px 2px;
+    }
+    .datebox b { font-size:19px; }
+    .datebox span { font-size:9px; letter-spacing:.65px; }
+    .head-copy h2 { font-size:15.5px; line-height:1.25; }
+    .head-copy p { margin-top:2px; font-size:12px; }
+    .chev { padding-top:0; font-size:21px; }
+    .progress { height:2px; background:#e8ebef; }
+    .row { grid-template-columns:58px 24px 1fr; gap:6px; padding:9px 0; }
+    .rows { padding:4px 13px 8px; }
+    .time { font-size:11.5px; color:#1769aa; }
+    .activity { font-size:13.5px; line-height:1.4; }
+    .map-link {
+      min-height:28px; border:0; border-radius:6px; padding:4px 7px;
+      background:#eef3f7; color:#1769aa; font-size:10.5px;
+    }
+    .note {
+      margin:8px 13px 12px; padding:10px 11px; border:0;
+      border-radius:6px; background:#fff8df; font-size:12px;
+    }
+    .section { padding:15px 14px; }
+    .section h2 { font-size:17px; letter-spacing:-.25px; }
+    .section > p { font-size:12.5px; line-height:1.4; }
+    details { padding:12px 0; }
+    summary { font-size:14px; }
+    .mini-grid { gap:1px; background:var(--line); }
+    .mini {
+      border-radius:0; background:#fff; padding:11px; font-size:12.5px;
+    }
+    .mini b { color:#1769aa; font-size:11px; letter-spacing:.5px; text-transform:uppercase; }
+    .pack label { padding:10px 0; font-size:13.5px; }
+    .map-frame { border:0; border-radius:8px; height:420px; }
+    .bottom {
+      padding:5px 6px calc(5px + var(--safe)); gap:0; justify-content:stretch;
+      background:#fff; border-top:1px solid #d7d9dd; backdrop-filter:none;
+    }
+    .bottom button {
+      max-width:none; min-height:52px; border:0; border-right:1px solid #eceef1;
+      border-radius:0; background:#fff; color:#6b7280; font-size:10px; font-weight:750;
+      display:flex; flex-direction:column; gap:1px; align-items:center; justify-content:center;
+    }
+    .bottom button:last-child { border-right:0; }
+    .bottom .btn { background:#fff; color:var(--blue); border-color:transparent; }
+    .bottom .btn.light { background:#fff; color:#6b7280; border-color:#eceef1; }
+    .bottom button::first-line { font-size:15px; }
+    .status { font-size:10.5px; color:#818894; }
+    /* Spotify-inspired modern dark UI */
+    :root {
+      --paper:#0b0b0c; --card:#18181b; --ink:#f7f7f7; --muted:#b3b3b3;
+      --red:#ff586c; --red2:#26161a; --blue:#1ed760; --blue2:#173522;
+      --green:#1ed760; --green2:#173522; --gold:#ffc45b; --gold2:#302615;
+      --line:#2a2a2e; --radius:12px;
+      color-scheme:dark;
+    }
+    body { background:#0b0b0c; color:#f7f7f7; }
+    a { color:#1ed760; }
+    .top {
+      min-height:178px; display:flex; align-items:end; padding:26px 18px 22px;
+      background:linear-gradient(160deg,#b91e37 0%,#4b1722 48%,#0b0b0c 100%);
+      border:0;
+    }
+    .top h1 { max-width:520px; font-size:34px; line-height:.98; letter-spacing:-1.3px; }
+    .top p { margin-top:10px; color:#f2dfe3; font-size:12px; font-weight:700; letter-spacing:.15px; }
+    .controls {
+      padding:12px; background:#0b0b0c; border:0;
+      box-shadow:0 -1px 0 #0b0b0c;
+    }
+    .search {
+      border-radius:999px; padding:12px 16px; background:#242428; color:#fff;
+      font-size:13px; font-weight:600;
+    }
+    .search::placeholder { color:#8d8d93; }
+    .search:focus { box-shadow:inset 0 0 0 2px #1ed760; }
+    .controls > .status { color:#9b9ba2 !important; }
+    .map-select {
+      border-radius:999px; padding:10px 14px; background:#242428; color:#f4f4f5;
+      font-size:13px; font-weight:700;
+    }
+    .quick { background:transparent; gap:7px; padding-top:10px; }
+    .chip {
+      background:#242428; color:#ddd; border:0; border-radius:999px; padding:8px 13px;
+      font-size:12px;
+    }
+    .chip:first-child,.chip:last-child { border-radius:999px; }
+    .chip.active { background:#1ed760; color:#07180e; }
+    .critical {
+      display:flex; gap:8px; margin:0; padding:8px 12px 12px; overflow-x:auto;
+      background:#0b0b0c; scrollbar-width:none;
+    }
+    .critical::-webkit-scrollbar { display:none; }
+    .alert {
+      flex:0 0 min(82vw, 430px); border:1px solid #303036; border-radius:10px;
+      background:#18181b; padding:12px 13px; color:#d7d7dc;
+    }
+    .alert strong { color:#1ed760; font-size:10px; letter-spacing:1px; }
+    .card {
+      margin:10px 12px; background:#18181b; border:0; border-radius:12px; overflow:hidden;
+    }
+    .day { margin:0 12px 7px; border:0; }
+    .day-head { background:#18181b; padding:12px; }
+    .day-head:active { background:#202024; }
+    .datebox { background:#25252a; color:#f5f5f5; border:1px solid #34343a; }
+    .datebox span { color:#a9a9b1; }
+    .head-copy h2 { color:#fff; font-size:15px; font-weight:800; }
+    .head-copy p { color:#a8a8af; }
+    .chev { color:#d5d5da; }
+    .progress { height:3px; background:#29292e; }
+    .progress span { background:#1ed760; }
+    .day-body { border-color:#2a2a2f; }
+    .rows { padding:5px 12px 7px; }
+    .row { border-color:#29292e; }
+    .time { color:#1ed760; }
+    .check {
+      appearance:auto; accent-color:#1ed760;
+      filter:brightness(1.04);
+    }
+    .activity { color:#f0f0f2; }
+    .row:has(input:checked) .activity { color:#77777f; }
+    .map-link {
+      background:#25252b; color:#d5fbe2; border:1px solid #323238;
+      border-radius:999px;
+    }
+    .map-link:active { background:#33333a; transform:none; }
+    .note {
+      background:#272015; color:#e9e0ca; border:1px solid #3d321f;
+      border-radius:9px;
+    }
+    .note b { color:#ffc45b; }
+    .section { background:#18181b; }
+    .section h2 { color:#fff; font-size:18px; font-weight:850; }
+    .section > p { color:#aaaab2; }
+    details { border-color:#2c2c31; }
+    summary { color:#f2f2f3; }
+    .mini-grid { gap:8px; background:transparent; }
+    .mini {
+      background:#222226; color:#d9d9de; border:1px solid #2e2e34;
+      border-radius:10px;
+    }
+    .mini b { color:#1ed760; }
+    .pack label { color:#ececf0; border-color:#29292e; }
+    .tag { background:#173522; color:#1ed760; }
+    .map-frame { height:390px; border:1px solid #303036; }
+    .map-select { color:#fff; }
+    .no-result,.status { color:#9999a1; }
+    .bottom {
+      left:10px; right:10px; bottom:calc(9px + var(--safe)); max-width:720px; margin:auto;
+      border:1px solid #34343a; border-radius:14px; background:#202024;
+      box-shadow:0 10px 28px rgba(0,0,0,.42); padding:5px;
+    }
+    .bottom button,
+    .bottom .btn,
+    .bottom .btn.light {
+      min-height:50px; color:#aaaab0; background:transparent;
+      border:0; border-radius:10px; font-size:10px;
+    }
+    .bottom #openToday { background:#2a2a2f; color:#1ed760; }
+    .bottom button:active { background:#303036; }
+    .map-frame iframe { filter:saturate(.78) brightness(.78) contrast(1.04); }
+    @media (min-width:600px) {
+      .top { min-height:210px; }
+      .top h1 { font-size:44px; }
+      .critical { gap:10px; }
+      .day,.card { margin-left:0; margin-right:0; }
+      main { padding-left:12px; padding-right:12px; }
+    }
+    @media print {
+      :root { color-scheme:light; }
+      body,.card,.section,.day,.mini,.top { background:#fff !important; color:#000 !important; }
+      .top h1,.section h2,.head-copy h2,.activity,.mini,.pack label { color:#000 !important; }
+    }
+    @media (min-width:600px) {
+      main { padding-left:20px; padding-right:20px; }
+      .critical { grid-template-columns:1fr 1fr; }
+      .mini-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media print {
+      body { background:#fff; }
+      .top { background:#fff; color:#000; padding:0 0 10px; }
+      .top p { color:#555; }
+      .controls,.bottom,.status { display:none !important; }
+      main { padding:0; }
+      .card { box-shadow:none; break-inside:avoid; }
+      .day-body { display:block !important; }
+      .chev { display:none; }
+      .row { break-inside:avoid; }
+    }
+    /* High-contrast black/white glance UI */
+    :root {
+      --paper:#000; --card:#0b0b0b; --ink:#fff; --muted:#aaa;
+      --red:#fff; --red2:#121212; --blue:#fff; --blue2:#1b1b1b;
+      --green:#fff; --green2:#1b1b1b; --gold:#ddd; --gold2:#151515;
+      --line:#333; --radius:3px;
+      color-scheme:dark;
+    }
+    body { background:#000; color:#fff; }
+    a { color:#fff; }
+    .top {
+      min-height:auto; background:#000; border-bottom:1px solid #fff;
+      padding:calc(14px + env(safe-area-inset-top, 0px)) 14px 14px;
+    }
+    .top h1 { font-size:25px; line-height:1; letter-spacing:-.8px; font-weight:900; }
+    .top p { color:#aaa; font-size:11px; margin-top:7px; }
+    .controls {
+      background:#000; padding:9px 10px; border-bottom:1px solid #333;
+    }
+    .search,.map-select {
+      border:1px solid #444; border-radius:3px; background:#111; color:#fff;
+      box-shadow:none;
+    }
+    .search { padding:11px 12px; }
+    .search::placeholder { color:#777; }
+    .search:focus { box-shadow:inset 0 0 0 1px #fff; }
+    .quick { gap:4px; }
+    .chip,.chip:first-child,.chip:last-child {
+      border:1px solid #3a3a3a; border-radius:3px; background:#111; color:#bbb;
+      padding:7px 9px;
+    }
+    .chip.active { background:#fff; color:#000; border-color:#fff; }
+    .critical { background:#000; padding:8px 10px; gap:5px; }
+    .alert {
+      flex-basis:min(88vw,440px); background:#0d0d0d; color:#ddd;
+      border:1px solid #555; border-radius:3px; padding:10px 11px;
+      font-size:12px;
+    }
+    .alert strong { color:#fff; font-size:10px; }
+    .card,.day {
+      margin-left:10px; margin-right:10px; border:1px solid #333; border-radius:3px;
+      background:#080808;
+    }
+    .day { margin-bottom:5px; }
+    .day-head { background:#080808; padding:10px 11px; }
+    .day-head:active { background:#171717; }
+    .datebox { border:1px solid #555; border-radius:2px; background:#000; }
+    .datebox span { color:#999; }
+    .head-copy h2 { font-size:14px; line-height:1.2; }
+    .head-copy p { font-size:11px; line-height:1.25; color:#888; }
+    .chev { color:#aaa; }
+    .progress { height:1px; background:#333; }
+    .progress span { background:#fff; }
+    .day-body { border-color:#333; }
+    .rows { padding:2px 10px 5px; }
+    .row { padding:8px 0; grid-template-columns:55px 22px 1fr; border-color:#262626; }
+    .time { color:#fff; font-size:10.5px; line-height:1.25; }
+    .activity { color:#e7e7e7; font-size:12.5px; line-height:1.35; }
+    .check { accent-color:#fff; }
+    .row:has(input:checked) .activity { color:#666; }
+    .map-link {
+      border:1px solid #555; border-radius:2px; background:#111; color:#fff;
+      font-size:10px; min-height:25px; padding:3px 6px;
+    }
+    .map-link:active { background:#fff; color:#000; }
+    .section { background:#080808; padding:13px 12px; }
+    .section h2 { font-size:16px; line-height:1.15; letter-spacing:-.25px; }
+    .section > p { color:#929292; font-size:11.5px; line-height:1.35; }
+    details { border-color:#292929; padding:9px 0; }
+    summary { color:#fff; font-size:12.5px; }
+    .mini-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:#333; }
+    .mini {
+      background:#090909; color:#ccc; border:0; border-radius:0;
+      padding:9px; font-size:11.5px; line-height:1.35;
+    }
+    .mini b { color:#fff; font-size:9px; letter-spacing:.7px; }
+    .note {
+      background:#101010; color:#ddd; border:1px solid #555;
+      border-radius:2px; font-size:11.5px;
+    }
+    .note b { color:#fff; }
+    .pack label { border-color:#262626; color:#ddd; font-size:12.5px; padding:8px 0; }
+    .tag { background:#fff; color:#000; border-radius:2px; font-size:9px; }
+    .map-frame { border:1px solid #555; border-radius:2px; height:350px; }
+    .map-frame iframe { filter:grayscale(1) invert(.88) contrast(.95); }
+    .no-result,.status { color:#888; }
+    .bottom {
+      left:8px; right:8px; bottom:calc(8px + var(--safe));
+      background:#080808; border:1px solid #666; border-radius:3px;
+      box-shadow:none; padding:3px;
+    }
+    .bottom button,.bottom .btn,.bottom .btn.light {
+      min-height:47px; border-radius:1px; background:#080808; color:#888;
+      border-right:1px solid #333;
+    }
+    .bottom #openToday { background:#fff; color:#000; }
+    .bottom button:active { background:#ddd; color:#000; }
+    .glance { margin:8px 10px; border:1px solid #555; background:#080808; }
+    .glance-title {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:9px 10px; border-bottom:1px solid #333;
+      font-size:10px; font-weight:900; letter-spacing:1px; color:#aaa;
+    }
+    .glance-grid { display:grid; grid-template-columns:1fr 1fr; }
+    .glance-item {
+      min-height:72px; padding:9px 10px; border-right:1px solid #292929;
+      border-bottom:1px solid #292929; color:#fff; text-decoration:none;
+    }
+    .glance-item:nth-child(2n) { border-right:0; }
+    .glance-item:nth-last-child(-n+2) { border-bottom:0; }
+    .glance-item b { display:block; font-size:9px; color:#888; letter-spacing:.7px; margin-bottom:4px; text-transform:uppercase; }
+    .glance-item span { display:block; font-size:12px; line-height:1.25; font-weight:700; }
+    .next-card {
+      margin:8px 10px 7px; padding:13px 12px; background:#fff; color:#000;
+      border:1px solid #fff;
+    }
+    .next-label { font-size:9px; font-weight:900; letter-spacing:1.2px; color:#555; }
+    .next-title { margin-top:4px; font-size:20px; line-height:1.05; font-weight:900; letter-spacing:-.5px; }
+    .next-meta { margin-top:5px; color:#444; font-size:12px; }
+    .next-button {
+      margin-top:11px; width:100%; padding:9px 10px; border:1px solid #000; border-radius:2px;
+      background:#000; color:#fff; font:inherit; font-size:11px; font-weight:800; cursor:pointer;
+    }
+    .glance { margin-top:7px; }
+    .glance-grid { grid-template-columns:1fr 1fr; }
+    .glance-item { min-height:70px; border-bottom:1px solid #292929; }
+    .glance-item:nth-last-child(-n+2) { border-bottom:0; }
+    .drill-nav { display:flex; gap:5px; overflow-x:auto; padding:8px; background:#050505; scrollbar-width:none; }
+    .drill-nav::-webkit-scrollbar { display:none; }
+    .drill-nav a {
+      flex:0 0 auto; border:1px solid #555; border-radius:2px; padding:7px 9px;
+      color:#ddd; font-size:10px; font-weight:800; text-decoration:none;
+    }
+    .overview-card { margin-top:7px; }
+    .overview-card > summary {
+      padding:10px 12px; list-style:none; font-size:12px; font-weight:800; color:#ddd;
+    }
+    .overview-card > .section { border-top:1px solid #333; }
+    #days { margin-top:8px; }
+    /* Softer graphite contrast */
+    :root {
+      --paper:#151619; --card:#1c1e22; --ink:#e9eaec; --muted:#9da1a8;
+      --red:#e2e4e7; --red2:#24262a; --blue:#d8dbe0; --blue2:#292c31;
+      --green:#e2e4e7; --green2:#292c31; --gold:#cfd2d7; --gold2:#25272b;
+      --line:#3b3e43;
+    }
+    body { background:#151619; color:#e9eaec; }
+    .top { background:#111316; border-bottom-color:#4a4d52; }
+    .top h1 { color:#f0f1f2; }
+    .top p,.controls > .status { color:#8f949c !important; }
+    .controls { background:#17191d; border-bottom-color:#36393f; }
+    .search,.map-select {
+      background:#23262b; color:#e1e3e6; border-color:#444850;
+    }
+    .search::placeholder { color:#868c94; }
+    .search:focus { box-shadow:inset 0 0 0 1px #b9bec6; }
+    .quick { background:transparent; }
+    .chip,.chip:first-child,.chip:last-child {
+      background:#25282d; color:#b7bbc2; border-color:#41454c;
+    }
+    .chip.active { background:#d9dce0; color:#17191d; border-color:#d9dce0; }
+    .next-card {
+      background:#dfe1e4; color:#17191c; border-color:#dfe1e4;
+    }
+    .next-label { color:#666c74; }
+    .next-meta { color:#525860; }
+    .next-button { background:#24272c; color:#f2f3f4; border-color:#24272c; }
+    .glance,.glance-title,.drill-nav { background:#191b1f; }
+    .glance { border-color:#4a4e55; }
+    .glance-title { border-color:#34373d; color:#a5a9af; }
+    .glance-item { background:#191b1f; color:#e0e2e5; border-color:#30333a; }
+    .glance-item b { color:#858b94; }
+    .glance-item:active { background:#24272c; }
+    .drill-nav a { border-color:#484c53; color:#c8ccd2; background:#202328; }
+    .card,.day,.section,.overview-card { background:#1b1d21; border-color:#383c42; }
+    .day-head { background:#1b1d21; }
+    .day-head:active { background:#24272c; }
+    .datebox { background:#24272b; border-color:#4a4e55; color:#eef0f2; }
+    .datebox span { color:#91969f; }
+    .head-copy h2 { color:#e9eaec; }
+    .head-copy p { color:#9499a1; }
+    .chev { color:#92979e; }
+    .progress { background:#32353b; }
+    .progress span { background:#cdd0d5; }
+    .day-body,.details,.row { border-color:#30333a; }
+    .time { color:#d0d3d7; }
+    .activity { color:#d7d9dd; }
+    .row:has(input:checked) .activity { color:#777d85; }
+    .check { accent-color:#d8dbe0; }
+    .map-link { background:#272a2f; border-color:#4a4e55; color:#e1e3e6; }
+    .map-link:active { background:#d8dbe0; color:#17191d; }
+    details { border-color:#30333a; }
+    summary { color:#e1e3e6; }
+    .mini-grid { background:#3b3e44; }
+    .mini { background:#1f2226; color:#c9ccd1; }
+    .mini b { color:#e5e7ea; }
+    .note {
+      background:#25272b; color:#c9ccd1; border-color:#555960;
+    }
+    .note b { color:#f0f1f2; }
+    .pack label { color:#d4d7db; border-color:#30333a; }
+    .tag { background:#3b3f46; color:#eceef0; }
+    .map-frame { border-color:#51555c; }
+    .map-frame iframe { filter:grayscale(1) invert(.8) brightness(.88) contrast(.9); }
+    .no-result,.status { color:#858b93; }
+    .bottom { background:#202328; border-color:#555960; box-shadow:none; }
+    .bottom button,.bottom .btn,.bottom .btn.light {
+      background:#202328; color:#999ea6; border-color:#363a40;
+    }
+    .bottom #openToday { background:#dfe1e4; color:#17191d; }
+    .bottom button:active { background:#383c42; color:#f0f1f3; }
+    /* Research-backed hierarchy, touch, and focus */
+    .skip-link {
+      position:fixed; top:8px; left:8px; z-index:1000; padding:11px 14px;
+      background:#fff; color:#111; border:2px solid #111; transform:translateY(-150%);
+    }
+    .skip-link:focus { transform:translateY(0); }
+    .sr-only {
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+      overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+    :focus-visible { outline:3px solid #dfe1e4; outline-offset:3px; }
+    .control-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+    .control-label {
+      display:block; margin:0 0 4px 1px; color:#9ea4ac;
+      font-size:10px; line-height:1.2; font-weight:850; letter-spacing:.7px; text-transform:uppercase;
+    }
+    .control-grid .map-select { min-height:44px; margin:0; }
+    .search { min-height:44px; font-size:14px; }
+    .next-card { padding:16px 14px; }
+    .next-label { font-size:11px; }
+    .next-title { font-size:23px; line-height:1.08; }
+    .next-meta { font-size:14px; line-height:1.35; }
+    .next-button { min-height:44px; font-size:13px; }
+    .glance-item { min-height:82px; padding:12px; }
+    .glance-item b { font-size:10px; }
+    .glance-item span { font-size:14px; line-height:1.3; }
+    .drill-nav { padding:8px; }
+    .drill-nav a {
+      display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+      padding:8px 12px; font-size:12px;
+    }
+    .day-head { min-height:60px; }
+    .head-copy h2 { font-size:16px; line-height:1.25; }
+    .head-copy p { font-size:13px; line-height:1.35; }
+    .day-body .rows .activity,
+    .pack label,
+    .route-list li { font-size:14px; line-height:1.5; }
+    .time { font-size:12px; line-height:1.35; }
+    .check { width:24px; height:24px; }
+    .row { grid-template-columns:60px 26px 1fr; }
+    .map-link { min-height:44px; padding:8px 10px; font-size:12px; }
+    .map-select { font-size:14px; }
+    .section h2 { font-size:19px; }
+    .section > p { font-size:14px; line-height:1.5; }
+    summary { min-height:44px; display:list-item; align-content:center; font-size:14px; line-height:1.4; }
+    .note,.mini { font-size:13px; line-height:1.5; }
+    .reset-button {
+      width:100%; min-height:44px; margin-top:14px; padding:10px 12px;
+      border:1px solid #747a82; border-radius:2px; background:#22252a; color:#d7dadd;
+      font:inherit; font-size:13px; font-weight:750;
+    }
+    .bottom button,.bottom .btn,.bottom .btn.light {
+      min-width:0; min-height:54px; font-size:11px;
+    }
+    #days { scroll-margin-top:150px; }
+    /* Route section: one decision, one primary action */
+    .map-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+    .eyebrow { display:block; color:#8f959e; font-size:10px; font-weight:900; letter-spacing:1px; margin-bottom:4px; }
+    .map-heading h2 { margin:0; font-size:21px; }
+    .map-intro { max-width:46ch; margin-top:8px !important; }
+    .icon-action {
+      flex:0 0 44px; width:44px; height:44px; border:1px solid #51565e; border-radius:3px;
+      background:#24272c; color:#dfe2e6; font:inherit; font-size:20px; cursor:pointer;
+    }
+    .route-picker { min-height:48px; margin-top:0; font-size:15px; font-weight:750; }
+    .route-summary { margin-top:10px; border:1px solid #464a51; background:#1b1e22; }
+    .route-summary-top {
+      display:flex; justify-content:space-between; gap:12px; align-items:center;
+      padding:8px 10px; border-bottom:1px solid #35383e; color:#a9aeb5; font-size:11px; font-weight:750;
+    }
+    .route-mode { color:#f0f1f3; letter-spacing:.7px; }
+    .route-path { padding:4px 10px 8px; }
+    .route-path > div { display:grid; grid-template-columns:16px 1fr; gap:8px; padding:9px 0; }
+    .route-path > div + div { border-top:1px solid #30333a; }
+    .route-path small { display:block; color:#7f858e; font-size:9px; font-weight:900; letter-spacing:.8px; }
+    .route-path strong { display:block; margin-top:2px; color:#e5e7ea; font-size:14px; line-height:1.3; }
+    .route-dot { width:9px; height:9px; margin-top:5px; border:2px solid #d6d9dd; border-radius:50%; }
+    .route-dot-end { background:#d6d9dd; }
+    .route-stops { border-top:1px solid #30333a; margin:0; }
+    .route-stops summary { min-height:44px; padding:0 10px; color:#b7bbc2; font-size:12px; }
+    .route-stops ol { margin:0; padding:4px 10px 10px 30px; color:#c7cbd0; }
+    .route-stops li { padding:4px 0; font-size:13px; line-height:1.4; }
+    .primary-route-action {
+      min-height:52px; margin-top:10px; padding:0 14px; display:flex; align-items:center;
+      justify-content:space-between; gap:12px; border:1px solid #e0e2e5; border-radius:3px;
+      background:#dfe1e4; color:#17191d; text-decoration:none; font-size:14px; font-weight:850;
+    }
+    .primary-route-action:active { background:#bfc3c8; }
+    .route-map-frame { position:relative; height:360px; margin-top:10px; background:#15171a; }
+    .map-loading {
+      position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; gap:10px;
+      align-items:center; justify-content:center; background:#1b1e22; color:#aeb3ba;
+      font-size:13px; transition:opacity .2s;
+    }
+    .map-loading.is-hidden { opacity:0; pointer-events:none; }
+    .map-loading-mark { width:26px; height:26px; border:2px solid #555a62; border-top-color:#d9dce0; border-radius:50%; animation:spin 1s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .map-help { margin:8px 0 0 !important; color:#9298a0 !important; font-size:12px !important; line-height:1.4; }
+    .map-guidance { margin-top:8px; border-top:1px solid #35383e; }
+    .map-guidance summary { min-height:44px; color:#d4d7db; font-size:13px; }
+    .map-guidance ul { margin:4px 0 0; padding-left:20px; color:#b6bbc2; }
+    .map-guidance li { padding:4px 0; font-size:13px; line-height:1.45; }
+    .offline-banner {
+      position:sticky; top:0; z-index:12; min-height:42px; display:flex; gap:8px;
+      align-items:center; padding:8px 11px; border-bottom:1px solid #3b3f46;
+      background:#202328; color:#c8ccd2; font-size:12px;
+    }
+    .offline-banner button {
+      margin-left:auto; min-height:30px; border:1px solid #565b63; border-radius:2px;
+      background:#292d32; color:#e4e6e9; padding:5px 9px; font:inherit; font-size:11px;
+    }
+    .offline-banner.is-offline { background:#303238; color:#f0f1f2; }
+    .offline-route-card { margin-top:10px; border:1px solid #4b5057; background:#1b1e22; }
+    .offline-map-head {
+      display:flex; justify-content:space-between; gap:10px; padding:9px 10px;
+      border-bottom:1px solid #363a41; color:#9ea4ac; font-size:10px; letter-spacing:.6px;
+    }
+    .offline-map-head b { color:#e3e5e8; }
+    .offline-route-card ol { margin:0; padding:8px 10px 8px 30px; color:#d2d5d9; }
+    .offline-route-card li { padding:4px 0; font-size:13px; line-height:1.35; }
+    .offline-route-card p { margin:0; padding:8px 10px; border-top:1px solid #363a41; color:#9298a0; font-size:11px; line-height:1.4; }
+    .major-accordion { padding:0; }
+    .major-accordion > summary {
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      min-height:52px; padding:12px; color:#edf0f2; font-size:15px; font-weight:850;
+      list-style:none; cursor:pointer; border-bottom:1px solid transparent;
+    }
+    .major-accordion > summary::-webkit-details-marker { display:none; }
+    .major-accordion > summary::after { content:"+"; color:#9ca2aa; font-size:21px; font-weight:400; }
+    .major-accordion[open] > summary { border-bottom-color:#3a3e45; }
+    .major-accordion[open] > summary::after { content:"−"; }
+    .major-accordion > .section { padding-top:14px; }
+    .major-accordion > .section > h2:first-child { display:none; }
+    .accordion-control-bar {
+      display:flex; gap:6px; margin:8px 10px; justify-content:flex-end;
+    }
+    .accordion-control-bar button {
+      min-height:40px; padding:8px 10px; border:1px solid #4c5158; border-radius:2px;
+      background:#23262b; color:#cfd3d8; font:inherit; font-size:11px; font-weight:750;
+    }
+    .day-picks { border-bottom:1px solid #34383f; background:#1a1d21; }
+    .day-picks-title {
+      padding:9px 11px 5px; color:#8f959e; font-size:10px; font-weight:900;
+      letter-spacing:.8px; text-transform:uppercase;
+    }
+    .day-pick {
+      min-height:64px; display:grid; grid-template-columns:56px 1fr 20px; gap:9px;
+      align-items:center; padding:8px 11px; border-top:1px solid #2e3238;
+      color:#e3e5e8; text-decoration:none; background:#1a1d21;
+    }
+    .day-pick:first-of-type { border-top:0; }
+    .day-pick:active { background:#292c31; }
+    .day-pick-kind {
+      padding:3px 4px; border:1px solid #555a62; color:#bbc0c7; font-size:9px;
+      line-height:1; font-weight:900; letter-spacing:.5px; text-align:center;
+    }
+    .day-pick-copy b { display:block; font-size:13px; line-height:1.3; }
+    .day-pick-copy small { display:block; margin-top:2px; color:#9da3ab; font-size:11px; line-height:1.4; }
+    .day-pick-arrow { color:#aab0b8; font-size:16px; text-align:right; }
+    /* Modern midnight dark theme */
+    :root {
+      --paper:#090d14; --card:#111721; --ink:#edf1f7; --muted:#98a2b3;
+      --red:#dbe7ff; --red2:#121a27; --blue:#8fb7ff; --blue2:#17233a;
+      --green:#a7c7ff; --green2:#17233a; --gold:#d9c5a2; --gold2:#211e19;
+      --line:#273142; color-scheme:dark;
+    }
+    body { background:#090d14; color:#edf1f7; }
+    a { color:#b8cffc; }
+    .top { background:#0c1119; border-bottom-color:#334052; }
+    .top h1 { color:#f7f9fc; }
+    .top p { color:#8e9aab !important; }
+    .controls { background:#0c1119; border-bottom-color:#2a3444; }
+    .search,.map-select,.route-picker {
+      background:#151c28; color:#edf1f7; border-color:#344156;
+    }
+    .search::placeholder { color:#738095; }
+    .search:focus,.map-select:focus-visible { box-shadow:inset 0 0 0 1px #8fb7ff; }
+    .control-label { color:#8fa0b7; }
+    .next-card { background:#182235; border-color:#344967; color:#f4f7fb; }
+    .next-label { color:#90a8cc; }
+    .next-title { color:#f5f7fb; }
+    .next-meta { color:#aab6c8; }
+    .next-button { background:#9bbcff; border-color:#9bbcff; color:#09101c; }
+    .glance,.glance-title,.drill-nav { background:#0e141e; }
+    .glance { border-color:#344052; }
+    .glance-title { color:#8e9aae; border-bottom-color:#293446; }
+    .glance-item { background:#111823; color:#e0e2e5; border-color:#263244; }
+    .glance-item b { color:#8190a6; }
+    .glance-item:active { background:#1a2535; }
+    .drill-nav a { background:#17202e; color:#c9d5e8; border-color:#3a475b; }
+    .card,.day,.section,.overview-card { background:#111721; border-color:#2c3748; }
+    .day-head { background:#111721; }
+    .day-head:active { background:#182232; }
+    .datebox { background:#182232; border-color:#3e506c; color:#edf3fb; }
+    .datebox span { color:#899bb5; }
+    .head-copy h2 { color:#f0f4fa; }
+    .head-copy p { color:#91a0b5; }
+    .chev { color:#a7b3c6; }
+    .progress { height:1px; background:#2a3444; }
+    .progress span { background:#8fb7ff; }
+    .day-body,.row,details,.day-picks { border-color:#293546; }
+    .time { color:#aac8ff; }
+    .activity,.pack label { color:#dbe2ec; }
+    .row:has(input:checked) .activity { color:#68758a; }
+    .check { accent-color:#8fb7ff; }
+    .day-picks { background:#0f1621; }
+    .day-picks-title { color:#8190a6; }
+    .day-pick { background:#0f1621; border-color:#273243; color:#e3e9f2; }
+    .day-pick:active { background:#1a2637; }
+    .day-pick-kind { background:#172234; border-color:#4a5d79; color:#b8cdf0; }
+    .day-pick-copy small { color:#91a0b5; }
+    .day-pick-arrow { color:#96a7bf; }
+    .map-link { background:#17202d; color:#d5e2f5; border-color:#43526a; }
+    .map-link:active { background:#8fb7ff; color:#0b111c; }
+    summary { color:#e9edf5; }
+    details { border-color:#293446; }
+    .major-accordion > summary { color:#edf2f8; }
+    .major-accordion[open] > summary { border-bottom-color:#303d50; }
+    .major-accordion > summary::after { color:#8293ae; }
+    .mini-grid { background:#2b3749; }
+    .mini { background:#121a26; color:#cbd4e2; }
+    .mini b { color:#d9e5f6; }
+    .section > p,.no-result,.status { color:#94a1b5; }
+    .note { background:#151d29; color:#cbd6e6; border-color:#3b4b62; }
+    .note b { color:#e7edf6; }
+    .tag { background:#25344a; color:#dce8f9; }
+    .route-summary,.offline-route-card { background:#101722; border-color:#3a4b63; }
+    .route-summary-top,.route-path > div + div,.route-stops,
+    .offline-map-head,.offline-route-card p { border-color:#2e3b4f; }
+    .route-path strong { color:#ebf1fa; }
+    .route-path small,.route-summary-top,.offline-map-head { color:#8fa0b7; }
+    .route-dot { border-color:#9bbcff; }
+    .route-dot-end { background:#9bbcff; }
+    .primary-route-action { background:#9bbcff; color:#0a111d; border-color:#9bbcff; }
+    .primary-route-action:active { background:#759ee9; }
+    .icon-action,.reset-button,.accordion-control-bar button {
+      background:#1a2432; color:#dce5f1; border-color:#46556b;
+    }
+    .offline-banner { background:#151d29; color:#c3ccda; border-color:#314055; }
+    .offline-banner.is-offline { background:#202a38; color:#eef3fa; }
+    .offline-banner button { background:#263246; color:#e4ebf5; border-color:#4b5d77; }
+    .offline-route-card ol { color:#d6dfec; }
+    .offline-route-card p { color:#8f9db1; }
+    .map-frame { border-color:#3a4c65; background:#101722; }
+    .map-frame iframe { filter:saturate(.7) brightness(.7) contrast(1.05) hue-rotate(3deg); }
+    .map-loading { background:#111925; color:#9cabbe; }
+    .map-loading-mark { border-color:#43546d; border-top-color:#9bbcff; }
+    .map-help { color:#8797ad !important; }
+    .route-stops summary,.map-guidance summary { color:#d5deeb; }
+    .route-stops ol,.map-guidance ul { color:#b8c3d2; }
+    .eyebrow { color:#8297b5; }
+    .bottom { background:#101721; border-color:#46556b; box-shadow:none; }
+    .bottom button,.bottom .btn,.bottom .btn.light {
+      background:#101721; color:#8493a8; border-color:#283649;
+    }
+    .bottom #openToday { background:#9bbcff; color:#0a111d; }
+    .bottom button:active { background:#26354b; color:#eff4fa; }
+    :focus-visible { outline-color:#a7c7ff; }
+    /* Embedded Bootstrap 5.3 dark visual language */
+    :root {
+      --bs-body-bg:#212529;
+      --bs-body-color:#dee2e6;
+      --bs-border-color:#495057;
+      --bs-primary:#0d6efd;
+      --bs-primary-rgb:13,110,253;
+      --bs-secondary:#6c757d;
+      --bs-info:#0dcaf0;
+      --bs-success:#198754;
+      --bs-warning:#ffc107;
+      --bs-danger:#dc3545;
+      --bs-tertiary-bg:#2b3035;
+      --bs-emphasis-color:#f8f9fa;
+      --bs-link-color:#6ea8fe;
+    }
+    body {
+      background:var(--bs-body-bg); color:var(--bs-body-color);
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    }
+    a { color:#9ec5fe; }
+    .top {
+      background:#212529; border-bottom:1px solid #495057;
+      box-shadow:0 .125rem .25rem rgba(0,0,0,.18);
+    }
+    .top h1 { color:#f8f9fa; font-size:1.75rem; font-weight:700; letter-spacing:-.03em; }
+    .top p { color:#adb5bd !important; font-size:.875rem; }
+    .controls {
+      background:#212529; border-bottom:1px solid #495057; padding:.75rem;
+    }
+    .search,.map-select,.route-picker {
+      background:#1a1d20; color:#dee2e6; border:var(--bs-border-width,1px) solid #495057;
+      border-radius:.375rem; min-height:44px; box-shadow:none;
+    }
+    .search:focus,.map-select:focus-visible {
+      border-color:#86b7fe; box-shadow:0 0 0 .25rem rgba(13,110,253,.25);
+    }
+    .control-label { color:#adb5bd; font-size:.75rem; }
+    .next-card {
+      background:#0c346b; border:1px solid #084298; border-radius:.375rem; color:#e7f1ff;
+      box-shadow:0 .5rem 1rem rgba(0,0,0,.15);
+    }
+    .next-label { color:#9ec5fe; }
+    .next-title { color:#fff; }
+    .next-meta { color:#cfe2ff; }
+    .next-button,.primary-route-action {
+      min-height:44px; border:1px solid #0d6efd; border-radius:.375rem;
+      background:#0d6efd; color:#fff; font-weight:600;
+    }
+    .next-button:hover,.primary-route-action:hover { background:#0b5ed7; color:#fff; border-color:#0a58ca; }
+    .glance,.glance-title,.drill-nav { background:#1a1d20; }
+    .glance { border:1px solid #495057; border-radius:.375rem; overflow:hidden; }
+    .glance-title { color:#adb5bd; border-color:#343a40; }
+    .glance-item {
+      background:#212529; color:#dee2e6; border-color:#343a40;
+    }
+    .glance-item b { color:#adb5bd; }
+    .glance-item:active { background:#2b3035; }
+    .drill-nav a {
+      background:#2b3035; color:#dee2e6; border:1px solid #495057;
+      border-radius:.375rem;
+    }
+    .card,.day,.section,.overview-card {
+      background:#2b3035; border-color:#495057; border-radius:.375rem;
+      box-shadow:0 .125rem .25rem rgba(0,0,0,.15);
+    }
+    .day { border:1px solid #495057; }
+    .day-head { background:#2b3035; }
+    .day-head:active { background:#343a40; }
+    .datebox { background:#343a40; border-color:#6c757d; color:#f8f9fa; border-radius:.375rem; }
+    .datebox span { color:#adb5bd; }
+    .head-copy h2 { color:#f8f9fa; font-size:1rem; }
+    .head-copy p { color:#adb5bd; }
+    .chev { color:#adb5bd; }
+    .progress { background:#343a40; }
+    .progress span { background:#0dcaf0; }
+    .day-body,.row,.day-picks,details { border-color:#495057; }
+    .time { color:#75b9ff; font-size:.75rem; }
+    .activity,.pack label { color:#dee2e6; font-size:.875rem; }
+    .check { accent-color:#0d6efd; }
+    .day-picks { background:#212529; }
+    .day-picks-title { color:#9ec5fe; }
+    .day-pick { background:#212529; border-color:#343a40; color:#dee2e6; }
+    .day-pick:active { background:#2b3035; }
+    .day-pick-kind {
+      background:#1e3a5f; border-color:#495d78; color:#cfe2ff;
+      border-radius:.25rem; font-size:.625rem;
+    }
+    .day-pick-copy small { color:#adb5bd; }
+    .day-pick-arrow { color:#86b7fe; }
+    .map-link {
+      min-height:44px; padding:.5rem .625rem; background:#1f2d3d; color:#cfe2ff;
+      border:1px solid #38516d; border-radius:.375rem; font-size:.75rem;
+    }
+    .map-link:active { background:#0d6efd; color:#fff; }
+    summary { color:#f8f9fa; }
+    .major-accordion > summary { color:#f8f9fa; background:#2b3035; }
+    .major-accordion[open] > summary { border-bottom-color:#495057; }
+    .major-accordion > summary::after { color:#adb5bd; }
+    .mini-grid { background:#495057; }
+    .mini { background:#212529; color:#ced4da; border-radius:0; }
+    .mini b { color:#9ec5fe; }
+    .section > p,.no-result,.status,.map-help { color:#adb5bd; }
+    .note {
+      background:#2b3035; color:#dee2e6; border:1px solid #495057;
+      border-left:.25rem solid #ffc107; border-radius:.375rem;
+    }
+    .note b { color:#ffe69c; }
+    .tag {
+      background:#0d6efd; color:#fff; border-radius:10rem; font-size:.6875rem; padding:.2rem .45rem;
+    }
+    .route-summary,.offline-route-card {
+      background:#212529; border:1px solid #495057; border-radius:.375rem;
+    }
+    .route-summary-top,.route-path > div + div,.route-stops,
+    .offline-map-head,.offline-route-card p { border-color:#343a40; }
+    .route-path strong { color:#f8f9fa; }
+    .route-path small,.route-summary-top,.offline-map-head { color:#adb5bd; }
+    .route-dot { border-color:#0dcaf0; }
+    .route-dot-end { background:#0dcaf0; }
+    .icon-action,.reset-button,.accordion-control-bar button {
+      min-height:44px; background:#343a40; color:#f8f9fa;
+      border:1px solid #495057; border-radius:.375rem;
+    }
+    .icon-action:hover,.accordion-control-bar button:hover { background:#495057; }
+    .offline-banner {
+      background:#052c65; color:#cfe2ff; border-color:#084298;
+    }
+    .offline-banner.is-offline { background:#3d2b00; color:#ffecb5; border-color:#664d03; }
+    .offline-banner button {
+      background:#212529; color:#f8f9fa; border-color:#6c757d; border-radius:.375rem;
+    }
+    .offline-route-card ol { color:#dee2e6; }
+    .offline-route-card p { color:#adb5bd; }
+    .map-frame { border:1px solid #495057; border-radius:.375rem; background:#212529; }
+    .map-frame iframe { filter:none; opacity:.92; }
+    .map-loading { background:#212529; color:#adb5bd; }
+    .map-loading-mark { border-color:#495057; border-top-color:#0d6efd; }
+    .route-stops summary,.map-guidance summary { color:#dee2e6; }
+    .route-stops ol,.map-guidance ul { color:#ced4da; }
+    .eyebrow { color:#86b7fe; }
+    .bottom {
+      background:#212529; border:1px solid #495057; border-radius:.5rem;
+      box-shadow:0 -.125rem .25rem rgba(0,0,0,.2); padding:.25rem;
+    }
+    .bottom button,.bottom .btn,.bottom .btn.light {
+      background:transparent; color:#adb5bd; border-color:#343a40; border-radius:.375rem;
+    }
+    .bottom #openToday { background:#0d6efd; color:#fff; }
+    .bottom button:active { background:#343a40; color:#f8f9fa; }
+    :focus-visible { outline:3px solid #86b7fe; outline-offset:2px; }
+    #food,#snacks,#gifts { opacity:.82; }
+    #food .section h2,#snacks .section h2,#gifts .section h2 { font-size:16px; }
+    #food .section > p,#snacks .section > p,#gifts .section > p { font-size:12px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
+      .map-loading-mark { animation:none; border-color:#d9dce0; }
+    }
+    @media print {
+      .skip-link,.reset-button { display:none !important; }
+    }
+    @media (max-width:599px) {
+      .glance-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (min-width:600px) {
+      .glance-grid { grid-template-columns:repeat(4,1fr); }
+      .glance-item { border-bottom:0; }
+      .glance-item:nth-child(2n) { border-right:1px solid #292929; }
+      .glance-item:nth-child(4n) { border-right:0; }
+      .critical { display:grid; grid-template-columns:repeat(3,1fr); overflow:visible; }
+      .alert { flex-basis:auto; }
+      .day,.card { margin-left:0; margin-right:0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to today’s plan</a>
+  <header class="top">
+    <div class="wrap">
+      <h1>Japan, on repeat</h1>
+      <p>Dec 9–20, 2026 · 25L backpack · G Adventures AJTO</p>
+    </div>
+  </header>
+
+  <main class="wrap" id="main-content">
+    <div class="offline-banner" id="offlineBanner" role="status">
+      <span aria-hidden="true">●</span>
+      <span id="offlineText">Checking connection…</span>
+      <button id="networkHint" type="button">Offline tips</button>
+    </div>
+    <div class="controls">
+      <label class="sr-only" for="search">Search itinerary</label>
+      <input id="search" class="search" type="search" inputmode="search" placeholder="Search a place, date, food, or train…" autocomplete="off">
+      <div class="control-grid">
+        <div>
+          <label for="datePicker" class="control-label">Day</label>
+          <select id="datePicker" class="map-select" aria-label="Choose itinerary date">
+            <option value="">All days</option>
+          </select>
+        </div>
+        <div>
+          <label for="cityFilter" class="control-label">Area</label>
+          <select id="cityFilter" class="map-select" aria-label="Filter itinerary by area">
+            <option value="all">All areas</option>
+            <option value="Tokyo">Tokyo</option>
+            <option value="Takayama">Takayama</option>
+            <option value="Kyoto">Kyoto</option>
+            <option value="Hiroshima">Hiroshima</option>
+            <option value="Miyajima">Miyajima</option>
+            <option value="Osaka">Osaka</option>
+            <option value="Transit">Transit only</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <section class="next-card" aria-live="polite">
+      <div class="next-label" id="nextLabel">NEXT ACTION</div>
+      <div class="next-title" id="nextTitle">Arrive YYZ Terminal 1</div>
+      <div class="next-meta" id="nextMeta">Tue Dec 8 · 09:30 · AC1 check-in</div>
+      <button class="next-button" id="openNext">Open this day →</button>
+    </section>
+
+    <section class="glance" aria-label="Trip essentials">
+      <div class="glance-title"><span>AT A GLANCE</span><span>TAP TO DRILL DOWN</span></div>
+      <div class="glance-grid">
+        <a class="glance-item" href="#d1209"><b>First fixed point</b><span>teamLab<br>20:30 entry</span></a>
+        <a class="glance-item" href="#d1220"><b>Last fixed point</b><span>Nozomi 234<br>06:57 · car 12</span></a>
+        <a class="glance-item" href="#food"><b>Food rule</b><span>No pork<br>No seafood</span></a>
+        <a class="glance-item" href="#packing"><b>Carry</b><span>25L · 7–8 kg<br>Blue shell + fleece</span></a>
+      </div>
+      <nav class="drill-nav" aria-label="Detailed sections">
+        <a href="#days">Day plan</a>
+        <a href="#routes">Map</a>
+        <a href="#apps">Apps</a>
+        <a href="#food">Food</a>
+        <a href="#packing">Pack + laundry</a>
+        <a href="#gifts">Gifts</a>
+      </nav>
+    </section>
+
+    <div class="accordion-control-bar">
+      <button id="collapseAll" type="button">Close all details</button>
+    </div>
+
+    <details class="card overview-card">
+      <summary>Route overview · all stops</summary>
+      <div class="section">
+        <h2>What is included</h2>
+        <p>Most of your shortlist is already grouped into one-way routes.</p>
+        <div class="mini-grid">
+          <div class="mini"><b>Tokyo</b>Meiji Jingu, Harajuku, Omotesando, Shibuya Crossing/Sky, Omoide Yokocho, Golden Gai, Sensō-ji, Ueno/Ameyoko, Akihabara, Tokyo Station/Ginza, teamLab/Toyosu.</div>
+          <div class="mini"><b>Kyoto</b>Fushimi Inari, Kiyomizu-dera, Ninenzaka/Sannenzaka, Gion, Arashiyama, Tenryū-ji, Togetsukyō, Kinkaku-ji, Ryōan-ji, Ninna-ji, Nishiki, Teramachi, Pontocho.</div>
+          <div class="mini"><b>Osaka</b>Osaka Castle, Kuromon, Namba Yasaka, Amerikamura, Dotonbori, Tenma, Umeda Sky, Shinsekai, Tsūtenkaku.</div>
+          <div class="mini"><b>Smart exclusions</b>USJ, Odaiba, Otagi, rural café picnic and eastern-hills route are clean full-day swaps—not rushed add-ons.</div>
+        </div>
+      </div>
+    </details>
+
+    <div id="days"></div>
+    <div id="noResult" class="no-result">No matching steps. Clear search or choose “All.”</div>
+
+    <section class="card" id="routes">
+      <div class="section">
+        <div class="map-heading">
+          <div>
+            <span class="eyebrow">MAP · 15 SAVED ROUTES</span>
+            <h2>Navigate the trip</h2>
+          </div>
+          <button class="icon-action" id="reloadMap" type="button" aria-label="Load embedded route preview" title="Load only if you have internet">↻</button>
+        </div>
+        <p class="map-intro">Choose a route. Check its stops below. Start turn-by-turn directions in Google Maps.</p>
+
+        <label for="routePreview" class="control-label">Route</label>
+        <select class="map-select route-picker" id="routePreview" aria-label="Choose a Google Maps route"></select>
+
+        <div class="route-summary" aria-live="polite">
+          <div class="route-summary-top">
+            <span class="route-mode" id="routeMode">TRANSIT</span>
+            <span id="routeStops">0 intermediate stops</span>
+          </div>
+          <div class="route-path">
+            <div>
+              <span class="route-dot route-dot-start" aria-hidden="true"></span>
+              <div><small>START</small><strong id="routeOrigin">—</strong></div>
+            </div>
+            <div>
+              <span class="route-dot route-dot-end" aria-hidden="true"></span>
+              <div><small>END</small><strong id="routeDestination">—</strong></div>
+            </div>
+          </div>
+          <details class="route-stops">
+            <summary>Intermediate stops</summary>
+            <ol id="routeStopList"></ol>
+          </details>
+        </div>
+
+        <a class="primary-route-action" id="openGoogleRoute" href="#" target="_blank" rel="noopener">
+          <span>Start directions in Google Maps</span><span aria-hidden="true">↗</span>
+        </a>
+
+        <div class="offline-route-card" id="offlineRouteCard">
+          <div class="offline-map-head">
+            <b>OFFLINE ROUTE ORDER</b>
+            <span>No data required</span>
+          </div>
+          <ol id="offlineRouteList"></ol>
+          <p>Use this sequence with downloaded Apple/Google Maps transit directions.</p>
+        </div>
+        <div class="map-frame route-map-frame" hidden>
+          <div class="map-loading" id="mapLoading" role="status" hidden></div>
+          <iframe id="googleMapEmbed" title="Online Google Maps route preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <p class="map-help">The route order and all itinerary details stay available offline. Tap reload only on Wi‑Fi, or use “Start directions” to hand the selected route to Google Maps.</p>
+
+        <details class="map-guidance">
+          <summary>How to use this map</summary>
+          <ul>
+            <li><b>Preview first:</b> verify the start, end, and stop order.</li>
+            <li><b>Navigate second:</b> use Google Maps turn-by-turn; the embedded preview is not a navigation screen.</li>
+            <li><b>One attraction:</b> use the Apple Maps button beside that checklist item.</li>
+            <li><b>Long route:</b> Google may reorder or reject too many stops. Use the route for the current day instead of the whole-trip overview.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="swaps">
+      <div class="section">
+        <h2>Clean route swaps</h2>
+        <p>Replace a whole route. Do not stack these onto a packed day.</p>
+        <details open>
+          <summary>Kyoto eastern hills instead of Nara</summary>
+          <ol class="route-list">
+            <li>08:30 — Bus/train to Ginkaku-ji.</li><li>09:00–10:00 — Ginkaku-ji.</li>
+            <li>10:00–11:30 — Philosopher’s Path.</li><li>11:30–12:30 — Eikan-dō.</li>
+            <li>12:30–13:15 — Lunch.</li><li>13:15–14:30 — Nanzen-ji.</li>
+            <li>14:30–15:15 — Keage Incline.</li><li>15:15 — Coffee and return.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Rural Arashiyama instead of Ryōan-ji + Ninna-ji</summary>
+          <ol class="route-list">
+            <li>06:45 — Taxi/bus toward Otagi Nenbutsu-ji.</li><li>08:00–09:00 — Otagi.</li>
+            <li>09:00–10:00 — Bamboo/Tenryū-ji area.</li><li>10:00–11:15 — Tenryū-ji.</li>
+            <li>11:15–13:00 — Togetsukyō and lunch. Use Wife & Husband Café only here, requiring a separate transfer.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Universal Studios Japan</summary>
+          <p>Use USJ as a full Dec 19 replacement. It cannot fit safely with Tenma, Umeda, Shinsekai, and the tour’s final night.</p>
+        </details>
+        <details>
+          <summary>Odaiba, Cup Noodles Museum, Shitenno-ji</summary>
+          <p><b>Odaiba:</b> only a short arrival-night add-on after teamLab. <b>Cup Noodles Museum:</b> replace Osaka Castle + Tenma. <b>Shitenno-ji:</b> replace Tenma or Shinsekai.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" id="food">
+      <div class="section">
+        <h2>Chicken-and-beef food stops — no viral traps</h2>
+        <p>These are route-aligned neighborhood specialists, not TikTok/Dotonbori spectacle stops. Pick one per city. If the wait exceeds 20 minutes, leave; the backup is simpler and closer.</p>
+        <div class="note"><b>SHOW THIS BEFORE ORDERING</b>魚介類と豚肉は食べません。魚、貝、豚肉、魚だしを入れないでください。<br><i>I do not eat seafood or pork. Please do not include fish, shellfish, pork, or fish stock.</i><br>Broth, miso soup, okonomiyaki batter, sauces, shared fryers, gyōza and curry can still contain seafood or pork. Ask every time.</div>
+        <div class="mini-grid">
+          <div class="mini">
+            <b>Tokyo</b>
+            <strong>Salt yakitori off Akihabara</strong> — choose a short-counter chicken shop away from the station entrance. Order salt-grilled thigh, breast, tsukune and vegetables only.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Yakitori%20Akihabara%20Tokyo" target="_blank" rel="noopener">⌖ Akihabara yakitori</a></div>
+            Skip mixed skewers and tare sauce until the kitchen confirms they contain no seafood stock.
+          </div>
+          <div class="mini">
+            <b>Tokyo — konbini dinner after teamLab</b>
+            Buy one Japanese convenience-store dinner: <strong>Famichiki, Nana Chicki or L-Chiki</strong>, an egg sandwich, plain-salt or umeboshi onigiri, pudding/roll cake, and canned coffee, tea or melon soda.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Convenience%20store%20near%20teamLab%20Planets%20Toyosu" target="_blank" rel="noopener">⌖ Toyosu convenience store</a></div>
+            Show the no-pork/no-seafood phrase for prepared items. Avoid tuna/salmon onigiri, seafood salads, takoyaki, unclear meat buns and fish-stock sauces.
+          </div>
+          <div class="mini">
+            <b>Takayama</b>
+            <strong>Takumiya Yasukawa-ten</strong> — butcher-run Hida beef specialist. Get the beef mabushi lunch; the beef-bone ochazuke is the specific local detail.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Takumiya%20Yasukawa-ten%20Takayama" target="_blank" rel="noopener">⌖ Takumiya Yasukawa</a></div>
+            Backup: a simple Hida beef bun, bought away from the busiest bridge stalls.
+          </div>
+          <div class="mini">
+            <b>Kyoto</b>
+            <strong>Taro Kichi</strong> — small Gion yakitori counter. Choose salt-grilled chicken and vegetables; ask the cook to keep fish-based sauces out.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Taro%20Kichi%20Gion%20Kyoto" target="_blank" rel="noopener">⌖ Taro Kichi</a></div>
+            Backup: any short-queue yakitori shop; use salt, not tare, and show the phrase.
+          </div>
+          <div class="mini">
+            <b>Nara</b>
+            <strong>Kamura Seinikuten, Kintetsu Nara</strong> — butcher-shop yakiniku near the station, useful for a fast meat-first lunch after the park.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Kamura%20Seinikuten%20Kintetsu%20Nara" target="_blank" rel="noopener">⌖ Kamura Seinikuten</a></div>
+            Backup: grilled chicken/beef on a set-lunch menu; avoid tourist-row sushi.
+          </div>
+          <div class="mini">
+            <b>Hiroshima</b>
+            <strong>Okonomimura back-row counter</strong> — choose a smaller counter, not the Instagram-facing front shop. Order beef, chicken, egg, cabbage and noodles only, and confirm the batter/soup use no fish stock.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Okonomimura%20Hiroshima" target="_blank" rel="noopener">⌖ Okonomimura</a></div>
+            If they cannot confirm the batter or griddle, leave rather than guess.
+          </div>
+          <div class="mini">
+            <b>Miyajima</b>
+            <strong>Yamaichi Bekkan</strong> — traditional kitchen with vegetable-only lunch options. Confirm vegan/seafood-free set and no fish dashi when ordering.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Yamaichi%20Bekkan%20Miyajima" target="_blank" rel="noopener">⌖ Yamaichi Bekkan</a></div>
+            Backup: clearly labeled vegetable curry; otherwise eat snacks and take a meat meal after returning to Hiroshima.
+          </div>
+          <div class="mini">
+            <b>Osaka — Namba</b>
+            <strong>Butcher or wagyu skewers off Kuromon</strong> — skip tuna, oysters and octopus. Buy one cooked beef skewer, then leave the market for a proper meal instead of grazing through tourist counters.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Kuromon%20Market%20Osaka" target="_blank" rel="noopener">⌖ Kuromon Market</a></div>
+            Backup: plain beef rice bowl or salt yakitori in a normal Namba side street.
+          </div>
+          <div class="mini">
+            <b>Osaka — Shinsekai</b>
+            <strong>A non-signature kushikatsu counter</strong> — choose one crowded block off the main Tsūtenkaku photo lane. Order beef, chicken, egg, cheese and vegetables only.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Kushikatsu%20Shinsekai%20Osaka" target="_blank" rel="noopener">⌖ Shinsekai kushikatsu</a></div>
+            Shared sauce may be used with meat/fish skewers; ask for a fresh plate of salt or sauce and do not double-dip.
+          </div>
+          <div class="mini">
+            <b>Osaka — Dotonbori</b>
+            <strong>Eat before entering Dotonbori</strong> — Dotonbori is the photo/night walk, not the dinner choice. Takoyaki contains octopus. Choose side-street beef kushikatsu or chicken skewers instead.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Yakitori%20Namba%20Osaka" target="_blank" rel="noopener">⌖ Namba yakitori</a></div>
+            Best rule: if the restaurant has giant 3D food signage or touts, keep walking.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="snacks">
+      <div class="section">
+        <h2>Interesting snacks and sweets to try</h2>
+        <p>Choose one sweet plus one snack per city. Most are easy to carry; check the exact filling because flavors rotate.</p>
+        <div class="mini-grid">
+          <div class="mini"><b>Tokyo</b><strong>Melon pan, ningyō-yaki, taiyaki</strong> — Asakusa for ningyō-yaki; order red-bean or custard taiyaki, not a fish/meat savory filling. Add one seasonal KitKat only if compact.<div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Kameya%20Asakusa%20Ningyoyaki" target="_blank" rel="noopener">⌖ Kameya Asakusa</a></div></div>
+          <div class="mini"><b>Tokyo — easy second snack</b><strong>Mitarashi dango</strong> — chewy rice dumplings glazed with sweet soy. Get one skewer at a confectionery, not a savory meat stall.<div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Mitarashi%20dango%20Asakusa%20Tokyo" target="_blank" rel="noopener">⌖ Asakusa mitarashi dango</a></div></div>
+          <div class="mini"><b>Takayama</b><strong>Gohei mochi</strong> — walnut-sesame-miso grilled rice cake; confirm no meat/fish dashi. Sweet option: Hida milk pudding or milk soft serve.<div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Gohei%20mochi%20Sanmachi%20Takayama" target="_blank" rel="noopener">⌖ Sanmachi snacks</a></div></div>
+          <div class="mini"><b>Kyoto</b><strong>Yatsuhashi</strong> — cinnamon baked or soft mochi style; try one plain and one matcha. Also get a small Kyoto warabi mochi in Higashiyama.<div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Yatsuhashi%20Kyoto%20Nishiki" target="_blank" rel="noopener">⌖ Kyoto yatsuhashi</a></div></div>
+          <div class="mini"><b>Nara</b><strong>Nakatanidō yomogi mochi</strong> — warm pounded mugwort rice cake with red bean. Eat it fresh; it is perishable.<div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Nakatanido%20Mochi%20Nara" target="_blank" rel="noopener">⌖ Nakatanidō</a></div></div>
+          <div class="mini"><b>Hiroshima</b><strong>Fresh momiji-manjū</strong> — maple-leaf cake in custard, chocolate or red bean. Buy one warm single serving, then a sealed box only if it fits.<div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Momiji%20Manju%20Hiroshima" target="_blank" rel="noopener">⌖ Momiji-manjū</a></div></div>
+          <div class="mini"><b>Miyajima</b><strong>Age-momiji</strong> — deep-fried momiji cake. Confirm the fryer is not shared with seafood before buying; otherwise choose sealed baked momiji-manjū.<div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Age%20Momiji%20Miyajima" target="_blank" rel="noopener">⌖ Age-momiji</a></div></div>
+          <div class="mini"><b>Osaka</b><strong>Rikuro cheesecake</strong> — fluffy soufflé cheesecake. Eat the same day; it is bulky, so skip a boxed souvenir version. Secondary treat: Pocky/Pretz specialty flavor from a supermarket, not a tourist shop.<div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Rikuro%20Ojisan%20Namba%20Osaka" target="_blank" rel="noopener">⌖ Rikuro cheesecake</a></div></div>
+        </div>
+        <div class="note"><b>PACK-SAFE RULE</b>Prioritize one single-serving sweet. Avoid jelly, fresh cream, unsealed mochi, and anything refrigerated unless you eat it within the hour. Put only sealed dry snacks in the 25L backpack.</div>
+      </div>
+    </section>
+
+    <section class="card" id="gifts">
+      <div class="section">
+        <h2>Small charms, figures and desk things</h2>
+        <p>Best for D&D players and a 25L backpack. Keep each item palm-sized, under roughly ¥1,500, and non-breakable when possible.</p>
+        <div class="mini-grid">
+          <div class="mini">
+            <b>Akihabara — best fantasy stop</b>
+            <strong>Yellow Submarine</strong>: polyhedral dice, metal D20-style pieces, painted miniatures, miniature scenery, card accessories. Pick a different die or miniature for each player.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Yellow%20Submarine%20Akihabara%20Tokyo" target="_blank" rel="noopener">⌖ Yellow Submarine</a></div>
+            Do not buy painted ceramic terrain or full boxed games.
+          </div>
+          <div class="mini">
+            <b>Akihabara — surprise figures</b>
+            <strong>Gachapon Kaikan / Akihabara gachapon banks</strong>: one capsule toy each. Look for monsters, fantasy weapons, tiny food, robots or capsule-board-game pieces.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Akihabara%20Gachapon%20Kaikan%20Tokyo" target="_blank" rel="noopener">⌖ Gachapon Kaikan</a></div>
+            Shake/inspect the display capsule pictures before spending.
+          </div>
+          <div class="mini">
+            <b>Harajuku — desk toys</b>
+            <strong>Kiddy Land Harajuku</strong>: small plush characters, acrylic figures, phone/backpack charms and desk mascots. Easy individual gift assignment by color or personality.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Kiddy%20Land%20Harajuku%20Tokyo" target="_blank" rel="noopener">⌖ Kiddy Land</a></div>
+          </div>
+          <div class="mini">
+            <b>Sensō-ji / Fushimi Inari</b>
+            <strong>Omamori charms</strong>: choose travel protection, good luck or success by color. Flat, meaningful and backpack-safe.<br>
+            <div class="maps">
+              <a class="map-link" href="https://maps.apple.com/?q=Sensoji%20Temple%20Tokyo" target="_blank" rel="noopener">⌖ Sensō-ji</a>
+              <a class="map-link" href="https://maps.apple.com/?q=Fushimi%20Inari%20Taisha%20Kyoto" target="_blank" rel="noopener">⌖ Fushimi Inari</a>
+            </div>
+            Give each person a different charm; do not open the cloth packet.
+          </div>
+          <div class="mini">
+            <b>Takayama — unique local mascot</b>
+            <strong>Sarubobo cloth charm</strong>: one different color per player. Small, soft, local, and ideal for zippers or packs. Buy in Sanmachi rather than a station shop.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Sanmachi%20Suji%20Takayama" target="_blank" rel="noopener">⌖ Sanmachi</a></div>
+          </div>
+          <div class="mini">
+            <b>Kyoto — compact handmade</b>
+            <strong>Teramachi / Nishiki</strong>: tiny ceramic animal if bubble-wrapped, washi charm, fabric charm, mini daruma or zodiac figurine. Flat fabric/washi options survive better than ceramics.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Teramachi%20Shopping%20Arcade%20Kyoto" target="_blank" rel="noopener">⌖ Teramachi</a></div>
+          </div>
+          <div class="mini">
+            <b>Miyajima — island token</b>
+            <strong>Deer, torii or rice-paddle charms</strong> from Omotesandō. Choose tiny wood/enamel objects, not large carved wood.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Miyajima%20Omotesando%20Shopping%20Street" target="_blank" rel="noopener">⌖ Miyajima Omotesandō</a></div>
+          </div>
+          <div class="mini">
+            <b>Osaka — last-resort collectibles</b>
+            <strong>Jungle Nipponbashi</strong>: small figures, blind-box items and character charms. Use this only if Akihabara purchases fail; it is near the Kuromon/Namba route.<br>
+            <div class="maps"><a class="map-link" href="https://maps.apple.com/?q=Jungle%20Nipponbashi%20Osaka" target="_blank" rel="noopener">⌖ Jungle Nipponbashi</a></div>
+          </div>
+        </div>
+        <div class="note"><b>SIMPLE GIFT SET</b>One fantasy die or miniature + one Japan charm each. Label every item with a two-word character trait, class, or inside joke. Total space: a single zip bag.</div>
+      </div>
+    </section>
+
+    <section class="card" id="apps">
+      <div class="section">
+        <h2>iPhone apps to install before departure</h2>
+        <p>Install only this stack. Download Japan offline maps and translation files on Wi‑Fi before leaving. <span class="tag" id="appCount">0/11</span></p>
+        <div class="pack" id="appList">
+          <label><input class="check app-check" id="app-0" type="checkbox"><span><b>Apple Wallet + Suica</b> — add a Suica transit card in Wallet before travel; fund it with a supported card and keep Express Mode ready. <small>Required for fast subway entry.</small></span></label>
+          <label><input class="check app-check" id="app-1" type="checkbox"><span><b>Apple Maps</b> — this plan’s map buttons open here. Download Tokyo, Kyoto, Osaka and Hiroshima for offline use. <small>Primary map.</small></span></label>
+          <label><input class="check app-check" id="app-2" type="checkbox"><span><b>Japan Travel by NAVITIME</b> — station-by-station directions, platform changes, fares and service disruption routing. <small>Best when Apple Maps routing is uncertain.</small></span></label>
+          <label><input class="check app-check" id="app-3" type="checkbox"><span><b>Google Translate</b> — download Japanese; enable camera/instant camera translation and save the seafood restriction phrase. <small>Required for menus/signs.</small></span></label>
+          <label><input class="check app-check" id="app-4" type="checkbox"><span><b>Air Canada</b> — boardings passes, terminal/gate and flight updates for AC1/AC10. Complete check-in and screenshot passes offline.</span></label>
+          <label><input class="check app-check" id="app-5" type="checkbox"><span><b>G Adventures</b> — tour details and CEO/group updates. Sign in before departure and enable notifications.</span></label>
+          <label><input class="check app-check" id="app-6" type="checkbox"><span><b>Wise, Revolut, or your bank app</b> — only the one tied to your actual card. Turn off ATM-authorization blocks, confirm the foreign transaction setting and add +81 roaming access.</span></label>
+          <label><input class="check app-check" id="app-7" type="checkbox"><span><b>Uber or GO Taxi</b> — use for late nights, but do not expect it to replace early subway reliability. Add a working payment method first.</span></label>
+          <label><input class="check app-check" id="app-8" type="checkbox"><span><b>Apple Weather</b> — add Tokyo, Takayama, Kyoto, Hiroshima and Osaka. Rain/snow changes the walking blocks, especially Miyajima ropeway and Takayama.</span></label>
+          <label><input class="check app-check" id="app-9" type="checkbox"><span><b>WhatsApp</b> — install only if the G Adventures group uses it. Disable cloud auto-download to save mobile data and store the CEO number separately.</span></label>
+          <label><input class="check app-check" id="app-10" type="checkbox"><span><b>DragonPass</b> — sign in and confirm all four vouchers show as active. Save the membership QR and the YYZ/NRT lounge listings offline by screenshot.</span></label>
+        </div>
+        <div class="note"><b>NOT AN APP</b>Use <b>Visit Japan Web</b> before departure for immigration/customs QR codes, then save screenshots. Your airline/tour eSIM provider is whatever you actually buy; do not install multiple “Japan Wi‑Fi” apps.</div>
+        <details open>
+          <summary>DragonPass use plan — four vouchers</summary>
+          <ol class="route-list">
+            <li><b>Voucher 1 — YYZ, Tue Dec 8:</b> arrive 09:30; after security use the Plaza Premium Lounge in YYZ Terminal 1’s international-departure area, 10:15–11:35. Leave 45–60 minutes before boarding. If that area is unavailable for your gate, keep this voucher.</li>
+            <li><b>Voucher 2 — NRT, Sun Dec 20:</b> after Air Canada check-in/bag drop, use IASS Executive Lounge 1 on Terminal 1, 5F landside, roughly 14:20–15:00. Then clear security.</li>
+            <li><b>Voucher 3 — NRT, Sun Dec 20:</b> after security and immigration, use IASS Superior Lounge NOA in Terminal 1 airside near Gate 26, roughly 15:30–17:30.</li>
+            <li><b>Voucher 4 — backup:</b> keep it unused for lounge denial, a capacity issue, or a travel disruption. Two entries at NRT are worth using only if each voucher is accepted as an independent visit.</li>
+          </ol>
+          <p><b>HND arrival:</b> the DragonPass TIAT Lounge in Terminal 3 is airside in the outbound-departure area. You cannot reach it after landing without an onward boarding pass/security access, so do not schedule it.</p>
+          <p><b>At the desk:</b> present the DragonPass QR plus AC boarding pass and passport. Lounge access is never guaranteed during capacity restrictions. If one lounge refuses entry, keep the voucher and move to the next scheduled step.</p>
+        </details>
+        <details>
+          <summary>iPhone setup checklist</summary>
+          <ol class="route-list">
+            <li>Settings → Apple Account → find My iPhone and iPad enabled.</li>
+            <li>Wallet → add Suica → fund a small starting balance; keep a physical card-free backup card in the group.</li>
+            <li>Maps → Offline Maps → download Tokyo, Takayama, Nagoya corridor, Kyoto/Nara, Hiroshima/Miyajima and Osaka.</li>
+            <li>Translate → download Japanese for offline text and camera.</li>
+            <li>Save boarding passes, insurance proof, hotel addresses, passport copy and emergency contacts to Files → Make Available Offline.</li>
+            <li>Enable Low Power Mode; carry the iPad only as backup/offline storage, not for station navigation.</li>
+          </ol>
+        </details>
+        <h2 style="margin-top:18px">Optional utility apps</h2>
+        <p>Install only if the matching problem matters to you. Apple Maps search usually covers bathrooms, stations and convenience stores without another app. <span class="tag" id="utilityCount">0/6</span></p>
+        <div class="pack" id="utilityList">
+          <label><input class="check utility-check" id="utility-google-maps" type="checkbox"><span><b>Google Maps</b> — install for the complete Google route links in this plan. Download Tokyo/Kyoto/Osaka/Hiroshima offline; Apple Maps remains the one-tap default for individual stops.</span></label>
+          <label><input class="check utility-check" id="utility-0" type="checkbox"><span><b>mymizu</b> — user-submitted public water-refill points. Best used with your own bottle; check recent notes because some locations have limited hours.</span></label>
+          <label><input class="check utility-check" id="utility-1" type="checkbox"><span><b>Flush Toilet Finder</b> — worldwide restroom locations, useful when you are away from a station, department store or convenience store.</span></label>
+          <label><input class="check utility-check" id="utility-2" type="checkbox"><span><b>Currency Converter Plus / XE</b> — download the latest rates for quick souvenir and cash comparisons. Do not treat it as the final card or ATM exchange rate.</span></label>
+          <label><input class="check utility-check" id="utility-3" type="checkbox"><span><b>Safety Tips</b> — Japan’s official multilingual disaster and travel alerts. Turn on location access and emergency alerts only; it is not a daily transit app.</span></label>
+          <label><input class="check utility-check" id="utility-4" type="checkbox"><span><b>Japan Official Travel App</b> — optional offline attraction/operator information. Keep it only if you want extra destination browsing; it does not replace NAVITIME.</span></label>
+        </div>
+        <div class="note"><b>FASTER NO-APP METHOD</b>Search Apple Maps for <b>public toilet</b>, <b>water fountain</b>, <b>convenience store</b>, or <b>coin locker</b>. The most reliable toilets are inside train stations, department stores, 7-Eleven/Lawson/FamilyMart, parks and museums. Carry coins and refill whenever you pass the hotel; do not depend on street fountains.</div>
+      </div>
+    </section>
+
+    <section class="card" id="packing">
+      <div class="section">
+        <h2>25L December packing</h2>
+        <p>Target 7–8 kg. Every item must earn its weight. <span class="tag" id="packCount">0/25</span></p>
+        <div class="pack" id="packList"></div>
+        <button class="reset-button" id="reset">Reset all checklist progress</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section">
+        <h2>Non-negotiable rules</h2>
+        <details open>
+          <summary>Onsen / bathing</summary>
+          <p>You do not need a nude communal bath. Ask for a private <i>kashikiri-buro</i>. If unavailable, use a normal private shower and only a clothed foot bath. Swimwear is not accepted in a normal public onsen.</p>
+        </details>
+        <details>
+          <summary>Backpack and transit</summary>
+          <p>Keep all dimensions below 160 cm total. Keep straps tucked. On transfer days, use snacks/water/passport in one front-access pocket. No separate full daypack.</p>
+        </details>
+        <details open>
+          <summary>Safety razor, blades and head-shaving cadence</summary>
+          <p><b>Carry-on:</b> bring the safety-razor handle only, disassembled or clearly blade-free. Do not pack loose DE blades or a blade installed in the razor; CATSA lists safety razors/loose blades as carry-on prohibited. Buy a small 5-pack of compatible DE blades in Tokyo, then dispose of every blade safely before returning through NRT.</p>
+          <p><b>Shave window:</b> 20–25 minutes after a shower. Use a reserved/private hostel bathroom when possible, not the public onsen room. Bring a small shaving soap/cream, one towel, and an alum stick. Never shave during the 04:30 Dec 20 departure rush.</p>
+          <ul class="route-list">
+            <li><b>Dec 10, Akihabara 13:30:</b> buy blades at a large drugstore/electronics grooming aisle; keep the packet flat.</li>
+            <li><b>Dec 10, 22:30:</b> first shave after the group night. If too late/tired, do it before leaving Imano on Dec 11 at 08:00.</li>
+            <li><b>Dec 12, 20:30:</b> Takayama ryokan shave after the night walk.</li>
+            <li><b>Dec 14, 20:30:</b> Kyoto shave after Pontocho; 15–20 minutes.</li>
+            <li><b>Dec 15, 17:20–17:50:</b> Kyoto shave while laundry runs, if the coin laundry is close enough to the hotel.</li>
+            <li><b>Dec 17, 17:40–18:20:</b> Hiroshima shower + shave after Miyajima.</li>
+            <li><b>Dec 19, 17:15–18:00:</b> final Osaka shower/shave, full pack, then Big Night Out.</li>
+          </ul>
+          <p><b>Blade disposal:</b> use a small travel blade tin, the blade bank in a Japanese pharmacy/laundromat if available, or wrap a used blade in tape/cardboard. Do not put loose blades in hostel bins. Before NRT security, install no replacement blade and discard all unused blades.</p>
+        </details>
+        <details>
+          <summary>Laundry plan for a 25L backpack</summary>
+          <ul class="route-list">
+            <li><b>Dec 15, Kyoto, 17:00–18:30:</b> full wash + dry, 3 shirts, underwear, socks. Skip tea ceremony if machine access is more than 10 minutes from the hotel.</li>
+            <li><b>Dec 18, Osaka, 16:30–18:00:</b> final load, same categories. Fold immediately and pack 90% that night.</li>
+            <li><b>Takayama Dec 12:</b> sink-rinse one pair of socks/underwear only if visibly needed; do not rely on overnight drying in cold Alpine air.</li>
+            <li><b>After Dec 18:</b> no full wash. Keep one clean shirt, underwear and socks untouched for Dec 19/20.</li>
+          </ul>
+          <p>Bring a 2L zip bag for worn items and two concentrated laundry portions. Japanese coin laundries often separate the washer and dryer; budget ¥600–¥1,000 and 70–100 minutes. Never put the main jacket or shoes in the dryer.</p>
+        </details>
+        <details>
+          <summary>Cash and safety</summary>
+          <p>Start with about ¥25,000–¥35,000 and a backup card. Refill at 7-Eleven/post-office ATMs. No tipping. At night, stay with a tourmate and use a licensed taxi after trains stop.</p>
+        </details>
+        <details>
+          <summary>Night-before rail routine</summary>
+          <p>Pack dry, charge the power bank, buy breakfast, set two alarms, place passport and train details together, and stop sightseeing when the fixed-time cutoff arrives.</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="status">Everything works offline. Progress is stored only on this device.</div>
+  </main>
+
+  <nav class="bottom" aria-label="Plan actions">
+    <button class="btn" id="openToday"><span style="font-size:16px">◉</span>Today</button>
+    <button class="btn light" id="openPlan"><span style="font-size:16px">☷</span>Plan</button>
+    <button class="btn light" onclick="document.getElementById('routes').scrollIntoView({behavior:'smooth'})"><span style="font-size:16px">⌖</span>Map</button>
+    <button class="btn light" id="openTools"><span style="font-size:16px">＋</span>Tools</button>
+  </nav>
+
+  <script>
+  const days = [
+    {id:"d1209",date:"Dec 9",dow:"WED",city:"Tokyo Transit",title:"YYZ flight → HND → teamLab",sub:"Fixed booking: teamLab 20:30–21:00 entry.",note:"HND TIAT Lounge is outbound-airside only and is not accessible after arrival. If the flight clears after 19:00, go directly to teamLab with the backpack.",rows:[
+      ["09:30 Tue","Arrive YYZ Terminal 1 for AC1. Check in/security."],["10:15–11:35","DragonPass voucher 1: Plaza Premium Lounge in YYZ Terminal 1 international departures, if the lounge is reachable from your assigned gates."],["11:35","Leave lounge for the AC1 gate; be at gate 45–60 minutes before departure."],["12:40","Depart YYZ on AC1."],["16:40","Land HND Terminal 3."],["16:40–17:35","Immigration, customs and toilet. No HND lounge stop after arrival."],["17:35–17:50","Buy IC card, water and a plain snack. Eat before the fixed entry."],["17:50–18:15","Tokyo Monorail to Hamamatsucho."],["18:15–18:50","JR Yamanote to Akihabara; Chuo-Sobu to Suidobashi."],["18:50–19:10","Walk to 9h Suidobashi. Drop backpack and reset."],["19:10–19:35","Small snack only: yogurt, banana or plain onigiri."],["19:35–20:10","Taxi to teamLab Planets. Queue."],["20:10–20:30","Check-in buffer. Secure phone/iPad before barefoot sections."],["20:30–22:00","teamLab Planets. Treat 20:45 as the absolute entry target."],["22:00–22:20","Walk to the nearest Toyosu 7-Eleven, FamilyMart or Lawson. No sightseeing loop."],["22:20–22:35","Buy one konbini dinner: Famichiki/Nana Chicki/L-Chiki, egg sandwich, plain-salt or umeboshi onigiri, pudding/roll cake and canned coffee/tea/melon soda."],["22:35–23:15","Return to Suidobashi. Eat in the hotel/common room if the shop has no seating."],["23:15","Wash and sleep."]]},
+    {id:"d1210",date:"Dec 10",dow:"THU",city:"Tokyo",title:"East Tokyo → tour start",sub:"Senso-ji, Ueno, Akihabara; G Adventures at 18:00.",note:"Meet the group rested. Do not trade the fixed 18:00 meeting for another stop.",rows:[
+      ["06:45–07:30","Breakfast near Suidobashi; withdraw cash and pack."],["07:30–07:50","Check out 9h."],["07:50–08:20","Chuo-Sobu to Shinjuku; walk nine minutes to Imano."],["08:20–08:35","Leave backpack in hostel storage. Carry passport/cards/charger."],["08:35–09:10","Transit to Asakusa."],["09:10–10:20","Sensō-ji, Kaminarimon and Nakamise. Try one ningyō-yaki; buy an omamori charm if wanted."],["10:20–10:50","Optional Kappabashi; otherwise continue to Ueno."],["10:50–11:40","Ueno Park loop: pond, temple approach and paths."],["11:40–12:15","Ameyoko browse. Chicken karaage/yakitori only; skip fish counters."],["12:15–12:40","Walk/subway to Akihabara."],["12:40–13:30","Salt yakitori, beef rice or egg lunch on a quiet Akihabara side street. Skip pork and fish stock."],["13:30–15:00","Yellow Submarine, Radio Kaikan, Mandarake, Gachapon Kaikan, then buy a 5-pack of compatible safety-razor blades at a large drugstore/electronics grooming aisle."],["15:00–15:30","Yamanote Line to Tokyo Station."],["15:30–16:15","Marunouchi exterior and station views."],["16:15–17:00","Walk/one stop to Ginza; main avenue only."],["17:00–17:30","Return to Imano."],["17:30–18:00","Retrieve pack, wash and change. Passport in front pocket."],["18:00–19:00","G Adventures welcome meeting."],["19:00–22:30","Group dinner and first night out."],["22:30","Return to hostel, 20–25 minute shower/head shave, sleep. If too late, shave Dec 11 before 08:00 instead."]]},
+    {id:"d1211",date:"Dec 11",dow:"FRI",city:"Tokyo",title:"West Tokyo route",sub:"Meiji Jingu → Harajuku → Shibuya → Shinjuku.",note:"If Shibuya Sky is sold out, use Tokyo Metropolitan Government Building at dusk instead.",rows:[
+      ["07:30–08:30","Breakfast; JR Pass activation with group if scheduled."],["08:30–09:30","CEO orientation and departure briefing."],["09:30–10:00","Train to Harajuku."],["10:00–11:00","Meiji Jingu forest approach and shrine."],["11:00–12:00","Takeshita Street, one sweet, then Kiddy Land for small desk/plush charms."],["12:00–13:00","Omotesando walk; lunch or coffee."],["13:00–13:40","Continue to Shibuya, Hachikō and crossing."],["13:40–14:40","Center-gai and record/second-hand stores; lunch."],["14:40–15:15","Walk to Shibuya Sky; arrive 15 minutes early."],["15:15–16:30","Shibuya Sky around sunset."],["16:30–17:15","Shibuya Crossing again at blue hour."],["17:15–17:45","Yamanote Line to Shinjuku; enter Omoide Yokocho from the station West Exit."],["17:45–18:45","Walk both narrow lanes, then choose a tiny yakitori counter. Order only clear chicken/beef/vegetable skewers with salt; avoid motsuyaki, broth and shared sauce. Cash, seating fee/otoshi possible."],["18:45–19:30","Tokyo Metropolitan Government Building only for clear skies; otherwise walk directly toward Golden Gai."],["19:30–21:30","Golden Gai with one or two tourmates. Check cover before sitting; ask if walk-ins are welcome."],["21:30–22:00","Return, pack for Takayama."]]},
+    {id:"d1212",date:"Dec 12",dow:"SAT",city:"Takayama Transit",title:"Tokyo → Takayama",sub:"Backpack closed; front pouch for passport/snacks.",note:"No nude bath required. Ask for a private kashikiri-buro; otherwise use the private shower and clothed foot bath. No swimwear in a communal onsen.",rows:[
+      ["06:30–07:15","Breakfast, water and toilet."],["07:15–08:00","Pack, room sweep and checkout."],["08:00–12:00","Follow CEO’s Tokyo-to-Takayama train chain."],["12:00–12:40","Arrive; walk to ryokan and leave backpack."],["12:40–13:40","Takumiya Yasukawa-ten for Hida beef mabushi; if queued, use a plain Hida beef bun."],["13:40–14:30","CEO orientation walk."],["14:30–16:30","Sanmachi Old Town, Nakabashi, merchant houses, sake street, one sarubobo charm per player, and gohei mochi only if it has no fish dashi."],["16:30–17:15","Miyagawa riverside and evening photos; optional Hida milk soft serve."],["17:15–18:00","Ryokan check-in; unpack one night only."],["18:00–19:00","Beef dinner or plain meat/vegetable set; show the no-seafood/no-pork phrase."],["19:00–20:30","Old-town night walk and one sake tasting."],["20:30–21:00","Shower/head shave, then prepare early-departure clothes and breakfast."]]},
+    {id:"d1213",date:"Dec 13",dow:"SUN",city:"Kyoto Transit",title:"Takayama → Kyoto → Fushimi/Higashiyama",sub:"Compressed full Fushimi-to-Gion route.",note:"If Kyoto arrival is after 13:00, skip Fushimi. Execute Kiyomizu → Sannenzaka/Ninenzaka → Gion.",rows:[
+      ["07:00–08:00","Breakfast, checkout and room check."],["08:00–12:00","Takayama to Kyoto with group."],["12:00–12:35","Arrive Kyoto; store backpack at hotel."],["12:35–13:10","Buy bento/sandwich and refill water."],["13:10–13:35","JR Nara Line/taxi to Fushimi Inari."],["13:35–14:35","Fushimi Inari to the second/third torii viewpoint; return."],["14:35–15:20","Train/bus/taxi to Kiyomizu area."],["15:20–16:15","Kiyomizu-dera main terrace and circuit."],["16:15–17:00","Sannenzaka → Ninenzaka; one tea/sweet."],["17:00–17:50","Gion and Shirakawa canal."],["17:50–18:25","Hotel, wash/change, leave on time."],["18:30–20:00","G Adventures Big Night Out."],["20:00–22:30","Karaoke/izakaya. Return together."]]},
+    {id:"d1214",date:"Dec 14",dow:"MON",city:"Kyoto Nara Transit",title:"Nara day trip",sub:"Great Buddha, deer, Kasuga, Naramachi; Nishiki after return.",note:"If Kyoto matters more than the Nara day, use the Eastern Hills full-day swap near the end of this file.",rows:[
+      ["06:45–07:15","Breakfast and water."],["07:15–07:35","Walk to Kyoto Station."],["07:35–08:25","Train to Nara; Kintetsu is best for the park."],["08:25–09:10","Kōfuku-ji and Sarusawa Pond."],["09:10–09:30","Nara Park. Feed deer only official crackers."],["09:30–10:45","Tōdai-ji Great Buddha Hall."],["10:45–11:35","Walk to Kasuga Taisha."],["11:35–12:20","Kasuga Taisha."],["12:20–13:20","Kamura Seinikuten near Kintetsu Nara for yakiniku; fallback is a plain beef/chicken set away from deer-park dining rows."],["13:20–14:30","Naramachi and one fresh yomogi mochi from Nakatanidō."],["14:30–14:50","Tea stop."],["14:50–15:50","Return to Kyoto."],["15:50–16:20","Hotel reset."],["16:20–17:45","Nishiki and Teramachi; buy one yatsuhashi flavor, not a large assorted box."],["17:45–19:00","Taro Kichi in Gion for salt yakitori; otherwise use a quieter nearby yakitori counter."],["19:00–20:30","Pontocho and Kamo River."],["20:30–21:00","Shower/head shave, then pack for Arashiyama."]]},
+    {id:"d1215",date:"Dec 15",dow:"TUE",city:"Kyoto",title:"Arashiyama + northwest Kyoto",sub:"Bamboo → Tenryū-ji → Kinkaku-ji → Ryōan-ji → Ninna-ji.",note:"Otagi + Wife & Husband Café replace Ryōan-ji/Ninna-ji. They are a different route, not add-ons.",rows:[
+      ["06:15–06:45","Breakfast and leave."],["06:45–07:35","JR/Sagano Line to Saga-Arashiyama."],["07:35–08:25","Bamboo Grove before crowds."],["08:25–08:45","Walk into Tenryū-ji."],["08:45–09:45","Tenryū-ji garden and pond."],["09:45–10:25","Togetsukyō Bridge and river."],["10:25–11:15","Train/taxi to Kinkaku-ji; quick food."],["11:15–12:15","Kinkaku-ji."],["12:15–13:00","Tofu set, udon or curry, only if stock is confirmed safe."],["13:00–13:35","Transit to Ryōan-ji."],["13:35–14:35","Ryōan-ji rock garden."],["14:35–15:00","Continue to Ninna-ji."],["15:00–16:00","Ninna-ji grounds."],["16:00–17:00","Return central Kyoto; locate/load the nearest coin laundry."],["17:00–18:30","Full wash + dry. During the wash: 20-minute shower/head shave near the hotel. Collect one yatsuhashi afterward."],["18:30–19:30","Dinner: confirmed chicken/beef dish; skip fish-stock noodles unless verified."],["19:30–21:00","Optional Gion repeat only if rested."],["21:00","Pack and sleep."]]},
+    {id:"d1216",date:"Dec 16",dow:"WED",city:"Hiroshima Transit",title:"Kyoto → Hiroshima Peace Park",sub:"Leave the full 2.5-hour museum block intact.",note:"The museum generally runs 07:30–18:00 in December. Skip another attraction before cutting the museum.",rows:[
+      ["07:00–08:00","Breakfast, checkout and sweep."],["08:00–10:45","Shinkansen to Hiroshima."],["10:45–11:15","Drop backpack at hotel."],["11:15–12:15","Choose a back-row Okonomimura counter: beef, chicken, egg, cabbage and noodles only. Confirm batter and griddle use no fish stock."],["12:15–13:00","Atomic Bomb Dome and riverside."],["13:00–15:30","Peace Memorial Museum."],["15:30–16:15","Cenotaph, Sadako memorial, Peace Bell and pond."],["16:15–17:00","Orizuru Tower."],["17:00–17:40","Warm momiji-manjū in custard/chocolate/red bean; no bulky box."],["17:40–18:00","Downtown coffee and reset."],["18:00–19:30","Beef/chicken okonomiyaki only if the kitchen confirms no seafood or pork; otherwise yakiniku or rice bowl."],["19:30–20:30","Hotel; optional castle exterior."],["20:30–21:00","Pack light Miyajima kit."]]},
+    {id:"d1217",date:"Dec 17",dow:"THU",city:"Miyajima Hiroshima",title:"Miyajima island",sub:"High tide near 15:00; no daylight walkable low-tide window.",note:"If ropeway stops for wind/ice, replace Mt Misen with Daishō-in, Senjōkaku and the waterfront loop.",rows:[
+      ["07:00–07:45","Breakfast; carry water, gloves, layer, power bank and cards."],["07:45–08:30","JR to Miyajimaguchi."],["08:30–08:50","Ferry to Miyajima."],["08:50–09:50","Great Torii and Itsukushima Shrine."],["09:50–10:40","Daishō-in Temple."],["10:40–11:20","Walk/shuttle to ropeway."],["11:20–12:00","Ropeway to upper station."],["12:00–13:00","Mt Misen summit walk and return; allow for ice."],["13:00–13:40","Descend."],["13:40–14:35","Yamaichi Bekkan for a confirmed vegetable-only set; otherwise snack and eat chicken/beef after returning to Hiroshima."],["14:35–15:30","Great Torii near predicted high tide."],["15:30–16:25","Omotesandō: deer/torii/rice-paddle charms and baked or freshly fried momiji-manjū only after confirming no seafood fryer."],["16:25–16:50","Ferry."],["16:50–17:40","Return Hiroshima."],["17:40–18:20","Shower/head shave; put on clean clothes."],["18:20–19:00","Rest and water."],["19:00–20:30","Hiroshima chicken/beef dinner: yakiniku, chicken rice bowl or plain skewers."],["20:30","Pack for Osaka and sleep."]]},
+    {id:"d1218",date:"Dec 18",dow:"FRI",city:"Osaka Hiroshima Transit",title:"Hiroshima → Osaka Namba route",sub:"Kuromon → Namba Yasaka → Amerikamura → Dotonbori.",note:"Keep all stops in one south-central cluster. Tenma and Osaka Castle move to Dec 19.",rows:[
+      ["07:00–07:45","Breakfast and checkout."],["08:00–11:00","Bullet train to Osaka."],["11:00–11:30","Drop backpack at Imano Osaka."],["11:30–12:15","Walk/transit to Kuromon."],["12:15–13:15","At Kuromon buy one cooked beef skewer only; then have lunch at a quiet Namba beef/chicken counter off the market."],["13:15–13:40","Optional Jungle Nipponbashi for one figure/blind-box per player; 25-minute cap."],["13:40–14:15","Namba Yasaka giant lion-head shrine."],["14:15–15:00","Walk through Namba toward Amerikamura."],["15:00–16:30","Amerikamura. Hard 16:30 cutoff."],["16:30–18:00","Check in; final full wash + dry. Shower while the washer runs if the bathroom is available."],["18:00–18:15","Fold and pack 90%."],["18:15–19:30","Shinsaibashi-suji to Dotonbori; side-street beef/chicken kushikatsu or yakitori. Skip takoyaki."],["19:30–20:00","Rikuro cheesecake if freshly baked and you will eat it now."],["20:00–21:00","Dotonbori, Ebisu Bridge and Hozenji Yokocho."],["21:00–21:30","Walk to hostel."],["21:30–22:00","Finish packing; keep one clean Dec 19/20 outfit untouched."]]},
+    {id:"d1219",date:"Dec 19",dow:"SAT",city:"Osaka",title:"Castle, Tenma, Umeda, Shinsekai",sub:"Finish with the G Adventures Big Night Out.",note:"USJ is a full-day replacement for this plan. Cup Noodles Museum replaces Castle + Tenma.",rows:[
+      ["07:30–08:00","Breakfast."],["08:00–08:30","Transit to Osaka Castle."],["08:30–09:00","Moat and exterior loop before entry queues."],["09:00–10:30","Osaka Castle main tower and park."],["10:30–11:10","Transit to Tenma."],["11:10–12:30","Tenma chicken/beef lunch; optional Tenjinbashisuji. Avoid noodle broth unless the kitchen confirms no fish stock."],["12:30–13:10","Transit to Umeda."],["13:10–14:20","Umeda Sky Building."],["14:20–15:00","Transit to Shinsekai."],["15:00–16:30","Tsūtenkaku and retro Shinsekai; use a quieter kushikatsu counter away from the main photo lane. Beef, chicken, egg and vegetables only."],["16:30–17:15","Return Imano."],["17:15–18:00","Final shower/head shave, full pack; remove/discard unused blades before NRT, passport and train details in shirt pocket."],["18:00–20:00","G Adventures final Big Night Out."],["20:00–22:15","Final Dotonbori/Namba loop. Stay with group."],["22:15–22:45","Hostel, room sweep and device charge."],["22:45","Sleep. Alarm 04:30."]]},
+    {id:"d1220",date:"Dec 20",dow:"SUN",city:"Osaka Tokyo Transit",title:"Osaka → Tokyo → NRT",sub:"Fixed train: Nozomi 234, 06:57, car 12.",note:"No-risk cutoff: if the subway misses 05:21, taxi to Shin-Osaka if needed to arrive by 06:25. If the Shinkansen is >60 min late, skip Tokyo sightseeing.",rows:[
+      ["04:30–05:00","Wake, dress, eat pre-bought breakfast, passport/pass check."],["05:00","Tour ends. Leave Imano Osaka."],["05:00–05:12","Walk to Shinsaibashi Station. Enter northbound Midosuji platforms."],["05:12–05:21","Wait for 05:21 toward Esaka/Minoh-kayano; not a southbound train."],["05:21–05:36","Midosuji to Shin-Osaka; follow Shinkansen signs."],["05:36–06:30","Coffee/water, toilet and platform 25. Wait by car 12."],["06:40","Board Nozomi 234."],["06:57–09:24","Shin-Osaka → Tokyo. Eat breakfast on train."],["09:24–09:45","Store backpack in Yaesu-side locker/same-day storage."],["09:45–10:00","Walk to Otemon."],["10:00–11:20","Imperial Palace East Gardens, if open."],["11:20–12:00","Marunouchi and Tokyo Station façade."],["12:00–12:35","Early lunch; nothing bulky."],["12:35–12:50","Retrieve backpack, toilet, Narita Express platform."],["13:03–13:57","Narita Express to NRT Terminal 1."],["13:57–14:15","Air Canada check-in and bag drop."],["14:15–15:00","DragonPass voucher 2: IASS Executive Lounge 1, Terminal 1 5F landside. Do not pass security first."],["15:00–15:30","Security and immigration."],["15:30–17:20","DragonPass voucher 3: IASS Superior Lounge NOA, Terminal 1 airside near Gate 26. Eat, charge and use toilet; do not miss the gate walk."],["17:20–17:35","Walk to assigned AC10 gate and buy/refill water if needed."],["17:35","At gate; hold voucher 4 unused as backup."],["18:45","AC10 departs NRT for YYZ."]]}
+  ];
+
+  const packing = [
+    "Passport + offline copy + insurance proof",
+    "Air Canada boarding details and JR pass/tickets",
+    "One backup card + cash separated from wallet",
+    "Waterproof grippy walking shoes",
+    "One trouser worn + one packed",
+    "Base shirt, fleece, insulated layer and shell",
+    "Beanie and warm gloves",
+    "2 merino/synthetic shirts",
+    "1 thin long-sleeve layer",
+    "3 underwear",
+    "3 pairs of socks",
+    "1 sleep shirt",
+    "iPad + cable",
+    "35–50W USB-C charger",
+    "Earbuds",
+    "Power bank under 100Wh",
+    "Travel toothbrush/paste and deodorant",
+    "Lip balm and prescription medication",
+    "Small plasters / any personal OTC medicine",
+    "Earplugs + eye mask",
+    "Quick-dry hand towel",
+    "1L water bottle",
+    "Two laundry pods or concentrated soap",
+    "Compact umbrella/rain cover",
+    "Wet/dry zip bag + small lock"
+    ,"Safety-razor handle, packed without any blade"
+    ,"Small shave soap/cream, alum stick and blade-disposal tin"
+    ,"Bandage + styptic for head-shave nicks; buy a 5-pack of DE blades in Japan"
+  ];
+
+  const dayPicks = {
+    d1209: [
+      {kind:"DINNER", title:"Toyosu konbini dinner", note:"Famichiki, egg sandwich, plain-salt/umeboshi onigiri, pudding, and canned tea/coffee.", query:"Convenience store Toyosu Tokyo"},
+      {kind:"SWEET", title:"Konbini pudding or roll cake", note:"Eat tonight at the hotel; avoid anything requiring refrigeration later.", query:"Convenience store Toyosu Tokyo"}
+    ],
+    d1210: [
+      {kind:"FOOD", title:"Akihabara salt yakitori", note:"Thigh, breast, tsukune and vegetables only; show the no-pork/no-seafood phrase.", query:"Yakitori Akihabara Tokyo"},
+      {kind:"SWEET", title:"Ningyō-yaki at Asakusa", note:"Buy one fresh red-bean or custard cake at Nakamise.", query:"Kameya Asakusa Ningyoyaki"},
+      {kind:"GIFT", title:"Yellow Submarine + gachapon", note:"One die/miniature plus one capsule figure per player.", query:"Yellow Submarine Akihabara Tokyo"}
+    ],
+    d1211: [
+      {kind:"FOOD", title:"Omoide Yokocho", note:"Enter from JR Shinjuku West Exit. Choose clear chicken/beef/vegetable skewers with salt.", query:"Omoide Yokocho Memory Lane Tokyo"},
+      {kind:"SWEET", title:"Harajuku sweet stop", note:"One crepe or taiyaki; choose custard/red bean, not seafood/meat filling.", query:"Takeshita Street Harajuku Tokyo"},
+      {kind:"GIFT", title:"Kiddy Land Harajuku", note:"Small plush, acrylic figure, or backpack charm.", query:"Kiddy Land Harajuku Tokyo"}
+    ],
+    d1212: [
+      {kind:"FOOD", title:"Takumiya Yasukawa-ten", note:"Hida beef mabushi; leave if the queue exceeds 20 minutes.", query:"Takumiya Yasukawa-ten Takayama"},
+      {kind:"SNACK", title:"Gohei mochi", note:"Buy only after confirming no fish dashi in the miso glaze.", query:"Gohei mochi Sanmachi Takayama"},
+      {kind:"GIFT", title:"Sarubobo charm", note:"Different color for each player; soft and pack-safe.", query:"Sanmachi Suji Takayama"}
+    ],
+    d1213: [
+      {kind:"FOOD", title:"G Adventures Big Night Out", note:"Choose chicken/beef or vegetable-only; show the no-fish-stock phrase before ordering.", query:"Gion Kyoto"},
+      {kind:"SWEET", title:"Higashiyama tea sweet", note:"One yatsuhashi or warabi mochi on Ninenzaka.", query:"Ninenzaka Kyoto yatsuhashi"},
+      {kind:"GIFT", title:"Fushimi Inari omamori", note:"Choose a travel/luck charm for one person; keep cloth packet sealed.", query:"Fushimi Inari Taisha Kyoto"}
+    ],
+    d1214: [
+      {kind:"FOOD", title:"Kamura Seinikuten", note:"Beef/chicken yakiniku near Kintetsu Nara.", query:"Kamura Seinikuten Kintetsu Nara"},
+      {kind:"SWEET", title:"Nakatanidō yomogi mochi", note:"Eat the warm red-bean rice cake fresh in Naramachi.", query:"Nakatanido Mochi Nara"},
+      {kind:"GIFT", title:"Teramachi compact charm", note:"Washi, fabric, zodiac, or tiny desk figure—not bulky ceramics.", query:"Teramachi Shopping Arcade Kyoto"}
+    ],
+    d1215: [
+      {kind:"FOOD", title:"Arashiyama beef or chicken lunch", note:"Keep broth-free; confirm chicken/beef preparation and no fish stock.", query:"Arashiyama Kyoto restaurant chicken beef"},
+      {kind:"SWEET", title:"Kyoto yatsuhashi", note:"One plain or matcha flavor near Kyoto Station/central Kyoto.", query:"Yatsuhashi Kyoto Station"},
+      {kind:"GIFT", title:"Ninna-ji or Teramachi charm", note:"Small fabric/washi charm; leave fragile ceramics.", query:"Ninnaji Kyoto charm shop"}
+    ],
+    d1216: [
+      {kind:"FOOD", title:"Okonomimura back-row counter", note:"Beef/chicken, egg, cabbage, noodles only; confirm batter has no fish stock or pork.", query:"Okonomimura Hiroshima"},
+      {kind:"SWEET", title:"Warm momiji-manjū", note:"Custard, chocolate, or red bean; single serving only.", query:"Momiji Manju Hiroshima"},
+      {kind:"GIFT", title:"Hiroshima peace memorial token", note:"Small paper-crane or flat memorial charm; no bulky souvenir.", query:"Hiroshima Peace Memorial Museum souvenir"}
+    ],
+    d1217: [
+      {kind:"FOOD", title:"Yamaichi Bekkan", note:"Confirmed vegetable-only set; no fish dashi. If uncertain, snack and eat chicken/beef back in Hiroshima.", query:"Yamaichi Bekkan Miyajima"},
+      {kind:"SWEET", title:"Baked momiji-manjū", note:"Safer than fried unless the fryer is confirmed seafood-free.", query:"Momiji Manju Miyajima"},
+      {kind:"GIFT", title:"Miyajima deer/torii charm", note:"Tiny wood or enamel item from Omotesandō.", query:"Miyajima Omotesando Shopping Street"}
+    ],
+    d1218: [
+      {kind:"FOOD", title:"Kuromon beef + Namba dinner", note:"One cooked beef skewer at market, then chicken/beef counter off the main street.", query:"Kuromon Ichiba Market Osaka"},
+      {kind:"SWEET", title:"Rikuro cheesecake", note:"Buy only fresh and eat immediately; do not carry a box overnight.", query:"Rikuro Ojisan Namba Osaka"},
+      {kind:"GIFT", title:"Jungle Nipponbashi", note:"Small figure or blind box if Akihabara gifts were missed.", query:"Jungle Nipponbashi Osaka"}
+    ],
+    d1219: [
+      {kind:"FOOD", title:"Tenma + Shinsekai beef/chicken", note:"Tenma lunch, then quieter Shinsekai kushikatsu with beef/chicken/egg/vegetables only.", query:"Shinsekai Kushikatsu Osaka"},
+      {kind:"SWEET", title:"Osaka packaged specialty", note:"One compact Pocky/Pretz flavor from a normal supermarket.", query:"Supermarket Umeda Osaka"},
+      {kind:"GIFT", title:"Last-chance Osaka collectible", note:"Only if luggage still has space; keep to one palm-sized item.", query:"Amerikamura Osaka toy shop"}
+    ],
+    d1220: [
+      {kind:"FOOD", title:"Tokyo Station chicken/beef lunch", note:"Eat early before N’EX; avoid fish-stock noodles.", query:"Tokyo Station beef rice lunch"},
+      {kind:"AIRPORT", title:"DragonPass IASS lounges", note:"Chicken/beef or vegetable option first; use the no-seafood/no-pork phrase.", query:"IASS Superior Lounge NOA Narita Terminal 1"},
+      {kind:"SNACK", title:"One sealed departure snack", note:"Rice crackers or a sweet packaged snack with clear ingredients.", query:"Narita Airport Terminal 1 food shop"}
+    ]
+  };
+
+  const daysEl = document.getElementById("days");
+  const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const key = id => "japan-plan-v1:" + id;
+  const isChecked = id => localStorage.getItem(key(id)) === "1";
+  const googleRoutes = [
+    {
+      label:"WHOLE TRIP — Tokyo → Takayama → Kyoto → Hiroshima → Osaka",
+      mode:"transit",
+      origin:"Tokyo Station",
+      destination:"IMANO OSAKA SHINSAIBASHI HOSTEL",
+      stops:["Takayama Station","Kyoto Station","Hiroshima Station"]
+    },
+    {
+      label:"DEC 9 — HND → hotel → teamLab → Toyosu",
+      mode:"transit",
+      origin:"Haneda Airport Terminal 3",
+      destination:"Convenience store Toyosu Tokyo",
+      stops:["9h nine hours Suidobashi Tokyo","teamLab Planets Tokyo"]
+    },
+    {
+      label:"DEC 10 — east Tokyo route",
+      mode:"transit",
+      origin:"IMANO TOKYO HOSTEL Shinjuku",
+      destination:"IMANO TOKYO HOSTEL Shinjuku",
+      stops:["Sensoji Temple Tokyo","Ueno Park Tokyo","Ameyoko Tokyo","Akihabara Tokyo","Tokyo Station Marunouchi","Ginza Tokyo"]
+    },
+    {
+      label:"DEC 11 — Harajuku → Shibuya → Shinjuku night",
+      mode:"transit",
+      origin:"Meiji Jingu Tokyo",
+      destination:"Shinjuku Golden Gai Tokyo",
+      stops:["Takeshita Street Tokyo","Kiddy Land Harajuku","Omotesando Tokyo","Shibuya Sky Tokyo","Omoide Yokocho Tokyo"]
+    },
+    {
+      label:"DEC 12 — Tokyo → Takayama → old town",
+      mode:"transit",
+      origin:"Tokyo Station",
+      destination:"Sanmachi Suji Takayama",
+      stops:["Takayama Station","Takumiya Yasukawa-ten Takayama"]
+    },
+    {
+      label:"DEC 13 — Kyoto arrival → Fushimi → Higashiyama → Gion",
+      mode:"transit",
+      origin:"WeBase Kyoto",
+      destination:"Gion Kyoto",
+      stops:["Fushimi Inari Taisha Kyoto","Kiyomizu-dera Kyoto","Sannenzaka Kyoto","Ninenzaka Kyoto"]
+    },
+    {
+      label:"DEC 14 AM — Nara park loop",
+      mode:"walking",
+      origin:"Kintetsu Nara Station",
+      destination:"Naramachi Nara",
+      stops:["Kofukuji Temple Nara","Nara Park","Todaiji Temple Nara","Kasuga Taisha","Nakatanido Mochi Nara"]
+    },
+    {
+      label:"DEC 14 PM — Kyoto market and night route",
+      mode:"walking",
+      origin:"Nishiki Market Kyoto",
+      destination:"Pontocho Alley Kyoto",
+      stops:["Teramachi Shopping Arcade Kyoto","Taro Kichi Gion Kyoto","Kamo River Kyoto"]
+    },
+    {
+      label:"DEC 15 — Arashiyama and northwest Kyoto",
+      mode:"transit",
+      origin:"Saga-Arashiyama Station",
+      destination:"Ninna-ji Kyoto",
+      stops:["Arashiyama Bamboo Forest Kyoto","Tenryuji Temple Kyoto","Togetsukyo Bridge Kyoto","Kinkakuji Temple Kyoto","Ryoanji Temple Kyoto"]
+    },
+    {
+      label:"DEC 16 — Hiroshima arrival and Peace Park",
+      mode:"transit",
+      origin:"Hiroshima Station",
+      destination:"WeBase Hiroshima",
+      stops:["Okonomimura Hiroshima","Atomic Bomb Dome Hiroshima","Hiroshima Peace Memorial Museum","Orizuru Tower Hiroshima"]
+    },
+    {
+      label:"DEC 17 — Miyajima island route",
+      mode:"walking",
+      origin:"Miyajima Ferry Terminal",
+      destination:"Miyajima Omotesando Shopping Street",
+      stops:["Itsukushima Shrine Miyajima","Daishoin Temple Miyajima","Miyajima Ropeway Momijidani Station"]
+    },
+    {
+      label:"DEC 18 — Osaka Namba route",
+      mode:"walking",
+      origin:"IMANO OSAKA SHINSAIBASHI HOSTEL",
+      destination:"Hozenji Yokocho Osaka",
+      stops:["Kuromon Ichiba Market Osaka","Jungle Nipponbashi Osaka","Namba Yasaka Shrine Osaka","Amerikamura Osaka","Dotonbori Osaka","Ebisu Bridge Osaka"]
+    },
+    {
+      label:"DEC 19 — Osaka Castle → Umeda → Shinsekai",
+      mode:"transit",
+      origin:"Osaka Castle",
+      destination:"IMANO OSAKA SHINSAIBASHI HOSTEL",
+      stops:["Tenjinbashisuji Shopping Street Osaka","Umeda Sky Building Osaka","Tsutenkaku Osaka"]
+    },
+    {
+      label:"DEC 20 AM — Osaka → Shin-Osaka → Tokyo",
+      mode:"transit",
+      origin:"IMANO OSAKA SHINSAIBASHI HOSTEL",
+      destination:"Tokyo Station",
+      stops:["Shinsaibashi Station Osaka","Shin-Osaka Station"]
+    },
+    {
+      label:"DEC 20 — Tokyo sightseeing → NRT Terminal 1",
+      mode:"transit",
+      origin:"Tokyo Station",
+      destination:"Narita International Airport Terminal 1",
+      stops:["Imperial Palace East Gardens Tokyo","Marunouchi Tokyo Station"]
+    }
+  ];
+  function googleDirectionsUrl(route){
+    const query = new URLSearchParams({
+      api:"1",
+      origin:route.origin,
+      destination:route.destination,
+      travelmode:route.mode
+    });
+    if(route.stops.length) query.set("waypoints",route.stops.join("|"));
+    return `https://www.google.com/maps/dir/?${query.toString()}`;
+  }
+  function googleEmbedUrl(route){
+    const query = new URLSearchParams({
+      saddr:route.origin,
+      daddr:[...route.stops,route.destination].join(" to "),
+      dirflg:route.mode==="walking" ? "w":"r",
+      output:"embed"
+    });
+    return `https://maps.google.com/maps?${query.toString()}`;
+  }
+  const routePreview = document.getElementById("routePreview");
+  const googleMapEmbed = document.getElementById("googleMapEmbed");
+  const openGoogleRoute = document.getElementById("openGoogleRoute");
+  const mapLoading = document.getElementById("mapLoading");
+  const mapFrame = googleMapEmbed.closest(".map-frame");
+  routePreview.innerHTML = googleRoutes.map((route,index) =>
+    `<option value="${index}">${escapeHTML(route.label)}</option>`
+  ).join("");
+  const stopGrammar = count => `${count} intermediate ${count===1?"stop":"stops"}`;
+  const shortMode = mode => mode==="walking" ? "WALKING" : "TRANSIT";
+  const updateRouteSummary = route => {
+    document.getElementById("routeMode").textContent=shortMode(route.mode);
+    document.getElementById("routeStops").textContent=stopGrammar(route.stops.length);
+    document.getElementById("routeOrigin").textContent=route.origin;
+    document.getElementById("routeDestination").textContent=route.destination;
+    document.getElementById("routeStopList").innerHTML=route.stops.length
+      ? route.stops.map(stop=>`<li>${escapeHTML(stop)}</li>`).join("")
+      : "<li>Direct route</li>";
+    document.getElementById("offlineRouteList").innerHTML=[
+      route.origin,...route.stops,route.destination
+    ].map((stop,index,array)=>`<li>${escapeHTML(stop)}${index<array.length-1?'<span aria-hidden=\"true\"> ↓</span>':''}</li>`).join("");
+    openGoogleRoute.href=googleDirectionsUrl(route);
+    openGoogleRoute.setAttribute("aria-label",`Start ${route.label} directions in Google Maps`);
+  };
+  let mapLoadTimer;
+  const updateMapSelection = () => {
+    const route=googleRoutes[Number(routePreview.value)];
+    updateRouteSummary(route);
+  };
+  const updateMapEmbed = () => {
+    if(!navigator.onLine){ updateNetworkState(); return; }
+    const route=googleRoutes[Number(routePreview.value)];
+    updateRouteSummary(route);
+    mapFrame.hidden=false;
+    mapLoading.hidden=false;
+    clearTimeout(mapLoadTimer);
+    googleMapEmbed.src=googleEmbedUrl(route);
+    mapLoadTimer=setTimeout(()=>{mapLoading.hidden=true;},6000);
+  };
+  const selectRouteForTripDay = dayId => {
+    const dayNumber=Number(String(dayId).replace(/\D/g,"").slice(-2));
+    const routeIndex=googleRoutes.findIndex(route=>new RegExp(`^DEC ${dayNumber}\\b`).test(route.label));
+    if(routeIndex>=0){
+      routePreview.value=String(routeIndex);
+      updateMapSelection();
+    }
+  };
+  googleMapEmbed.addEventListener("load",()=>{
+    clearTimeout(mapLoadTimer);
+    mapLoading.hidden=true;
+  });
+  routePreview.addEventListener("change",()=>{
+    updateMapSelection();
+    if(!mapFrame.hidden) updateMapEmbed();
+  });
+  document.getElementById("reloadMap").addEventListener("click",updateMapEmbed);
+  updateMapSelection();
+
+  const updateNetworkState = () => {
+    const banner=document.getElementById("offlineBanner");
+    const text=document.getElementById("offlineText");
+    const offline=!navigator.onLine;
+    banner.classList.toggle("is-offline",offline);
+    text.textContent=offline
+      ? "Offline — itinerary, routes, picks, and checklists still work."
+      : "Online — all content works; maps load only when requested.";
+  };
+  updateNetworkState();
+  window.addEventListener("online",updateNetworkState);
+  window.addEventListener("offline",updateNetworkState);
+  document.getElementById("networkHint").addEventListener("click",()=>{
+    alert("Offline setup: download Apple Maps/Google Maps areas, Japanese translation, boarding passes and this HTML before departure. External map buttons need a network or a downloaded offline region.");
+  });
+
+  const collapsibleSections = [
+    "#routes","#swaps","#food","#snacks","#gifts","#apps","#packing",
+    "section.card:last-of-type"
+  ];
+  collapsibleSections.forEach(selector=>{
+    const section=document.querySelector(selector);
+    if(!section || section.tagName==="DETAILS") return;
+    const details=document.createElement("details");
+    details.className=section.className+" major-accordion";
+    details.id=section.id || "trip-rules";
+    const heading=section.querySelector("h2");
+    const summary=document.createElement("summary");
+    summary.textContent=heading?.textContent || "Trip rules";
+    details.append(summary);
+    while(section.firstChild) details.append(section.firstChild);
+    section.replaceWith(details);
+  });
+  const openSection = hash => {
+    if(!hash) return;
+    const target=document.querySelector(hash);
+    const accordion=target?.closest?.(".major-accordion") || (target?.classList?.contains("major-accordion") ? target : null);
+    if(accordion){ accordion.open=true; accordion.scrollIntoView({behavior:"smooth",block:"start"}); }
+  };
+  document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener("click",()=>{
+    openSection(link.getAttribute("href"));
+  }));
+  openSection(location.hash);
+  document.getElementById("collapseAll").addEventListener("click",()=>{
+    document.querySelectorAll("details").forEach(details=>details.open=false);
+    document.querySelectorAll(".day.open").forEach(day=>{
+      day.classList.remove("open");
+      day.querySelector(".day-head").setAttribute("aria-expanded","false");
+    });
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+  const mapPlaces = [
+    [/\bHND Terminal 3\b|Land HND/i,"HND Terminal 3","Haneda Airport Terminal 3 Tokyo"],
+    [/Hamamatsucho/i,"Hamamatsucho Station","Hamamatsucho Station Tokyo"],
+    [/9h Suidobashi|9h nine hours Suidobashi/i,"9h Suidobashi","9h nine hours Suidobashi Tokyo"],
+    [/Suidobashi Station|to Suidobashi/i,"Suidobashi Station","Suidobashi Station Tokyo"],
+    [/teamLab Planets/i,"teamLab Planets","teamLab Planets Tokyo"],
+    [/Toyosu/i,"Toyosu","Toyosu Tokyo"],
+    [/7-Eleven|FamilyMart|Lawson|convenience store near teamLab|Toyosu convenience store/i,"Toyosu Konbini","Convenience store Toyosu Tokyo"],
+    [/Shinjuku/i,"Shinjuku","Shinjuku Station Tokyo"],
+    [/Imano Tokyo|Imano$/i,"Imano Tokyo","IMANO TOKYO HOSTEL Shinjuku"],
+    [/Asakusa|Sensō-ji|Senso-ji/i,"Sensō-ji","Sensoji Temple Tokyo"],
+    [/Kaminarimon/i,"Kaminarimon","Kaminarimon Gate Tokyo"],
+    [/Nakamise/i,"Nakamise Street","Nakamise Shopping Street Tokyo"],
+    [/Kappabashi/i,"Kappabashi","Kappabashi Kitchen Town Tokyo"],
+    [/Ueno Park/i,"Ueno Park","Ueno Park Tokyo"],
+    [/Ameyoko/i,"Ameyoko","Ameyoko Shopping Street Tokyo"],
+    [/Akihabara/i,"Akihabara","Akihabara Station Tokyo"],
+    [/Radio Kaikan/i,"Radio Kaikan","Akihabara Radio Kaikan"],
+    [/Mandarake/i,"Mandarake","Mandarake Akihabara Tokyo"],
+    [/Tokyo Station/i,"Tokyo Station","Tokyo Station"],
+    [/Marunouchi/i,"Marunouchi","Marunouchi Tokyo Station"],
+    [/Ginza/i,"Ginza","Ginza Tokyo"],
+    [/Harajuku/i,"Harajuku","Harajuku Station Tokyo"],
+    [/Meiji Jingu/i,"Meiji Jingu","Meiji Jingu Tokyo"],
+    [/Takeshita/i,"Takeshita Street","Takeshita Street Tokyo"],
+    [/Omotesando(?!.*shopping)/i,"Omotesando","Omotesando Tokyo"],
+    [/Shibuya Crossing/i,"Shibuya Crossing","Shibuya Crossing Tokyo"],
+    [/Hachikō|Hachiko/i,"Hachikō","Hachiko Statue Tokyo"],
+    [/Center-gai/i,"Center-gai","Shibuya Center Gai Tokyo"],
+    [/Shibuya Sky/i,"Shibuya Sky","Shibuya Sky Tokyo"],
+    [/Omoide Yokocho/i,"Omoide Yokocho","Omoide Yokocho Tokyo"],
+    [/Tokyo Metropolitan Government/i,"Tokyo Metropolitan Gov.","Tokyo Metropolitan Government Building"],
+    [/Golden Gai/i,"Golden Gai","Golden Gai Tokyo"],
+    [/Yellow Submarine/i,"Yellow Submarine","Yellow Submarine Akihabara Tokyo"],
+    [/Gachapon Kaikan/i,"Gachapon Kaikan","Akihabara Gachapon Kaikan Tokyo"],
+    [/Takayama Station/i,"Takayama Station","Takayama Station"],
+    [/Sanmachi/i,"Sanmachi Old Town","Sanmachi Suji Takayama"],
+    [/Nakabashi/i,"Nakabashi Bridge","Nakabashi Bridge Takayama"],
+    [/Miyagawa riverside|Miyagawa/i,"Miyagawa River","Miyagawa River Takayama"],
+    [/Takumiya Yasukawa/i,"Takumiya Yasukawa","Takumiya Yasukawa-ten Takayama"],
+    [/Kyoto Station/i,"Kyoto Station","Kyoto Station"],
+    [/Fushimi Inari/i,"Fushimi Inari","Fushimi Inari Taisha Kyoto"],
+    [/Kiyomizu/i,"Kiyomizu-dera","Kiyomizu-dera Kyoto"],
+    [/Sannenzaka/i,"Sannenzaka","Sannenzaka Kyoto"],
+    [/Ninenzaka/i,"Ninenzaka","Ninenzaka Kyoto"],
+    [/Gion/i,"Gion","Gion Kyoto"],
+    [/Shirakawa canal/i,"Shirakawa Canal","Gion Shirakawa Canal Kyoto"],
+    [/Kōfuku-ji|Kofuku-ji/i,"Kōfuku-ji","Kofukuji Nara"],
+    [/Sarusawa Pond/i,"Sarusawa Pond","Sarusawa Pond Nara"],
+    [/Nara Park/i,"Nara Park","Nara Park Nara"],
+    [/Tōdai-ji|Todai-ji/i,"Tōdai-ji","Todaiji Temple Nara"],
+    [/Kasuga Taisha/i,"Kasuga Taisha","Kasuga Taisha Nara"],
+    [/Naramachi/i,"Naramachi","Naramachi Nara"],
+    [/Kamura Seinikuten/i,"Kamura Seinikuten","Kamura Seinikuten Kintetsu Nara"],
+    [/Nishiki/i,"Nishiki Market","Nishiki Market Kyoto"],
+    [/Teramachi/i,"Teramachi","Teramachi Shopping Arcade Kyoto"],
+    [/Pontocho/i,"Pontocho","Pontocho Kyoto"],
+    [/Kamo River/i,"Kamo River","Kamo River Kyoto"],
+    [/Taro Kichi/i,"Taro Kichi","Taro Kichi Gion Kyoto"],
+    [/Saga-Arashiyama/i,"Saga-Arashiyama","Saga-Arashiyama Station Kyoto"],
+    [/Bamboo Grove/i,"Arashiyama Bamboo Grove","Arashiyama Bamboo Forest Kyoto"],
+    [/Tenryū-ji|Tenryu-ji/i,"Tenryū-ji","Tenryuji Temple Kyoto"],
+    [/Togetsukyō|Togetsukyo/i,"Togetsukyō Bridge","Togetsukyo Bridge Kyoto"],
+    [/Kinkaku-ji/i,"Kinkaku-ji","Kinkakuji Temple Kyoto"],
+    [/Ryōan-ji|Ryoan-ji/i,"Ryōan-ji","Ryoanji Temple Kyoto"],
+    [/Ninna-ji/i,"Ninna-ji","Ninnaji Temple Kyoto"],
+    [/Hiroshima Station/i,"Hiroshima Station","Hiroshima Station"],
+    [/Okonomimura/i,"Okonomimura","Okonomimura Hiroshima"],
+    [/Peace Memorial Museum/i,"Peace Museum","Hiroshima Peace Memorial Museum"],
+    [/Atomic Bomb Dome/i,"Atomic Bomb Dome","Hiroshima Atomic Bomb Dome"],
+    [/Peace Park/i,"Peace Park","Hiroshima Peace Memorial Park"],
+    [/Sadako memorial/i,"Sadako Memorial","Children's Peace Monument Hiroshima"],
+    [/Peace Bell/i,"Peace Bell","Hiroshima Peace Bell"],
+    [/Orizuru Tower/i,"Orizuru Tower","Orizuru Tower Hiroshima"],
+    [/Hiroshima Castle/i,"Hiroshima Castle","Hiroshima Castle"],
+    [/Okonomimura/i,"Okonomimura","Okonomimura Hiroshima"],
+    [/Miyajimaguchi/i,"Miyajimaguchi","Miyajimaguchi Ferry Terminal"],
+    [/Miyajima/i,"Miyajima","Miyajima Island Hiroshima"],
+    [/Great Torii/i,"Great Torii","Itsukushima Great Torii Miyajima"],
+    [/Itsukushima Shrine/i,"Itsukushima Shrine","Itsukushima Shrine Miyajima"],
+    [/Daishō-in|Daisho-in/i,"Daishō-in","Daishoin Temple Miyajima"],
+    [/ropeway/i,"Miyajima Ropeway","Miyajima Ropeway Momijidani Station"],
+    [/Mt Misen/i,"Mt Misen","Mount Misen Miyajima"],
+    [/Omotesandō(?:.*shopping)?/i,"Miyajima Omotesandō","Miyajima Omotesando Shopping Street"],
+    [/Yamaichi Bekkan/i,"Yamaichi Bekkan","Yamaichi Bekkan Miyajima"],
+    [/Imano Osaka/i,"Imano Osaka","IMANO OSAKA SHINSAIBASHI HOSTEL"],
+    [/Kuromon/i,"Kuromon Market","Kuromon Ichiba Market Osaka"],
+    [/Kiddy Land/i,"Kiddy Land","Kiddy Land Harajuku Tokyo"],
+    [/Jungle Nipponbashi/i,"Jungle Nipponbashi","Jungle Nipponbashi Osaka"],
+    [/Namba Yasaka/i,"Namba Yasaka","Namba Yasaka Shrine Osaka"],
+    [/Amerikamura/i,"Amerikamura","Amerikamura Osaka"],
+    [/Shinsaibashi/i,"Shinsaibashi","Shinsaibashi Station Osaka"],
+    [/Dotonbori/i,"Dotonbori","Dotonbori Osaka"],
+    [/Ebisu Bridge/i,"Ebisu Bridge","Ebisu Bridge Osaka"],
+    [/Hozenji Yokocho/i,"Hozenji Yokocho","Hozenji Yokocho Osaka"],
+    [/Osaka Castle/i,"Osaka Castle","Osaka Castle"],
+    [/Tenma/i,"Tenma","Tenma Osaka"],
+    [/Tenjinbashisuji/i,"Tenjinbashisuji","Tenjinbashisuji Shopping Street Osaka"],
+    [/Umeda Sky/i,"Umeda Sky","Umeda Sky Building Osaka"],
+    [/Shinsekai/i,"Shinsekai","Shinsekai Osaka"],
+    [/Tsūtenkaku|Tsutenkaku/i,"Tsūtenkaku","Tsutenkaku Osaka"],
+    [/Kushikatsu.*counter|kushikatsu counter/i,"Shinsekai kushikatsu","Kushikatsu Shinsekai Osaka"],
+    [/Shin-Osaka/i,"Shin-Osaka","Shin-Osaka Station"],
+    [/Otemon/i,"Otemon","Otemon Gate Imperial Palace East Gardens Tokyo"],
+    [/East Gardens/i,"Imperial Palace East Gardens","Imperial Palace East Gardens Tokyo"],
+    [/Gransta/i,"Gransta","Gransta Tokyo Station"],
+    [/Narita Express/i,"Narita Express","Tokyo Station Narita Express Platform"],
+    [/NRT Terminal 1/i,"NRT Terminal 1","Narita Airport Terminal 1"],
+    [/Plaza Premium.*YYZ/i,"Plaza Premium YYZ","Plaza Premium Lounge Terminal 1 Toronto Pearson"],
+    [/IASS Executive Lounge 1/i,"IASS Executive Lounge","IASS Executive Lounge 1 Narita Terminal 1"],
+    [/IASS Superior Lounge NOA|Superior Lounge NOA/i,"IASS Lounge NOA","IASS Superior Lounge NOA Narita Terminal 1"],
+    [/Ginkaku-ji/i,"Ginkaku-ji","Ginkakuji Temple Kyoto"],
+    [/Philosopher.?s Path/i,"Philosopher's Path","Philosopher's Path Kyoto"],
+    [/Eikan-dō|Eikan-do/i,"Eikan-dō","Eikando Temple Kyoto"],
+    [/Nanzen-ji/i,"Nanzen-ji","Nanzenji Temple Kyoto"],
+    [/Keage Incline/i,"Keage Incline","Keage Incline Kyoto"],
+    [/Otagi Nenbutsu-ji/i,"Otagi","Otagi Nenbutsuji Temple Kyoto"],
+    [/Wife & Husband Café|Wife & Husband Cafe/i,"Wife & Husband Café","Wife and Husband Picnic Kyoto"],
+    [/USJ|Universal Studios Japan/i,"Universal Studios Japan","Universal Studios Japan Osaka"],
+    [/Shitenno-ji/i,"Shitenno-ji","Shitennoji Temple Osaka"],
+    [/Cup Noodles Museum/i,"Cup Noodles Museum","Cup Noodles Museum Osaka Ikeda"]
+  ];
+
+  function mapsFor(text){
+    const seen = new Set();
+    return mapPlaces.filter(([pattern]) => pattern.test(text)).filter(([,label]) => {
+      if(seen.has(label)) return false;
+      seen.add(label);
+      return true;
+    }).map(([,label,query]) =>
+      `<a class="map-link" href="https://maps.apple.com/?q=${encodeURIComponent(query)}" target="_blank" rel="noopener" aria-label="Open ${escapeHTML(label)} in Apple Maps">⌖ ${escapeHTML(label)}</a>`
+    ).join("");
+  }
+
+  function renderDays(){
+    daysEl.innerHTML = days.map(day => {
+      const rows = day.rows.map((row,i) => {
+        const id = `${day.id}-r${i}`;
+        const maps = mapsFor(row[1]);
+        return `<div class="row">
+          <div class="time">${escapeHTML(row[0])}</div>
+          <input class="check plan-check" id="${id}" type="checkbox" ${isChecked(id)?"checked":""} aria-label="${escapeHTML(row[0]+" "+row[1])}">
+          <div class="activity"><label for="${id}">${escapeHTML(row[1])}</label>${maps?`<div class="maps">${maps}</div>`:""}</div>
+        </div>`;
+      }).join("");
+      const picks = (dayPicks[day.id] || []).map(item =>
+        `<a class="day-pick" href="https://maps.apple.com/?q=${encodeURIComponent(item.query)}" target="_blank" rel="noopener">
+          <span class="day-pick-kind">${escapeHTML(item.kind)}</span>
+          <span class="day-pick-copy"><b>${escapeHTML(item.title)}</b><small>${escapeHTML(item.note)}</small></span>
+          <span class="day-pick-arrow" aria-hidden="true">↗</span>
+        </a>`
+      ).join("");
+      const searchable = [
+        day.date,day.dow,day.city,day.title,day.sub,day.note,
+        ...(dayPicks[day.id] || []).flatMap(item=>[item.kind,item.title,item.note]),
+        ...day.rows.flat()
+      ].join(" ").toLowerCase();
+      return `<article class="card day" id="${day.id}" data-city="${escapeHTML(day.city)}" data-search="${escapeHTML(searchable)}">
+        <button class="day-head" aria-expanded="false">
+          <div class="datebox"><span>${day.dow}</span><b>${day.date.replace("Dec ","")}</b><span>DEC</span></div>
+          <div class="head-copy"><h2>${escapeHTML(day.title)}</h2><p>${escapeHTML(day.sub)}</p></div>
+          <span class="chev" aria-hidden="true">›</span>
+        </button>
+        <div class="progress"><span></span></div>
+        <div class="day-body">
+          ${picks?`<div class="day-picks"><div class="day-picks-title">LOCAL PICKS</div>${picks}</div>`:""}
+          <div class="rows">${rows}</div>
+          <div class="note"><b>IMPORTANT</b>${escapeHTML(day.note)}</div>
+        </div>
+      </article>`;
+    }).join("");
+    document.querySelectorAll(".day-head").forEach(btn => btn.addEventListener("click",() => {
+      const day = btn.closest(".day"), open = !day.classList.contains("open");
+      if(open) document.querySelectorAll(".day.open").forEach(other=>other!==day && (other.classList.remove("open"),other.querySelector(".day-head").setAttribute("aria-expanded","false")));
+      day.classList.toggle("open",open);
+      btn.setAttribute("aria-expanded",String(open));
+    }));
+    document.querySelectorAll(".plan-check").forEach(box => box.addEventListener("change",e => {
+      localStorage.setItem(key(e.target.id), e.target.checked ? "1":"0");
+      updateProgress();
+    }));
+    updateProgress();
+    const datePicker = document.getElementById("datePicker");
+    datePicker.innerHTML = `<option value="">All itinerary days</option>` + days.map(day =>
+      `<option value="${day.id}">${escapeHTML(day.dow)} · ${escapeHTML(day.date)} — ${escapeHTML(day.title)}</option>`
+    ).join("");
+  }
+
+  function updateProgress(){
+    document.querySelectorAll(".day").forEach(day => {
+      const checks=[...day.querySelectorAll(".plan-check")];
+      const done=checks.filter(c=>c.checked).length;
+      day.querySelector(".progress span").style.width=(checks.length ? done/checks.length*100 : 0)+"%";
+    });
+  }
+
+  const packList = document.getElementById("packList");
+  packList.innerHTML = packing.map((item,i) => {
+    const id=`pack-${i}`;
+    return `<label><input class="check pack-check" id="${id}" type="checkbox" ${isChecked(id)?"checked":""}> <span>${escapeHTML(item)}</span></label>`;
+  }).join("");
+  function updatePack(){ document.getElementById("packCount").textContent=`${document.querySelectorAll(".pack-check:checked").length}/${packing.length}`; }
+  document.querySelectorAll(".pack-check").forEach(box=>box.addEventListener("change",e=>{
+    localStorage.setItem(key(e.target.id),e.target.checked?"1":"0"); updatePack();
+  }));
+  document.querySelectorAll(".app-check").forEach(box=>{
+    box.checked=isChecked(box.id);
+    box.addEventListener("change",e=>{
+      localStorage.setItem(key(e.target.id),e.target.checked?"1":"0"); updateApps();
+    });
+  });
+  function updateApps(){ document.getElementById("appCount").textContent=`${document.querySelectorAll(".app-check:checked").length}/11`; }
+  updateApps();
+  document.querySelectorAll(".utility-check").forEach(box=>{
+    box.checked=isChecked(box.id);
+    box.addEventListener("change",e=>{
+      localStorage.setItem(key(e.target.id),e.target.checked?"1":"0"); updateUtilities();
+    });
+  });
+  function updateUtilities(){ document.getElementById("utilityCount").textContent=`${document.querySelectorAll(".utility-check:checked").length}/6`; }
+  updateUtilities();
+
+  let activeFilter="all";
+  function filterDays(){
+    const q=document.getElementById("search").value.trim().toLowerCase();
+    let shown=0;
+    document.querySelectorAll(".day").forEach(day=>{
+      const matchesText=!q || day.dataset.search.includes(q);
+      const matchesFilter=activeFilter==="all" || day.dataset.city.includes(activeFilter);
+      const show=matchesText && matchesFilter;
+      day.classList.toggle("hide",!show);
+      if(show) { shown++; if(q) { day.classList.add("open"); day.querySelector(".day-head").setAttribute("aria-expanded","true"); } }
+    });
+    document.getElementById("noResult").style.display=shown?"none":"block";
+  }
+  document.getElementById("search").addEventListener("input",filterDays);
+  document.getElementById("cityFilter").addEventListener("change",event=>{
+    activeFilter=event.target.value;
+    filterDays();
+  });
+  document.getElementById("datePicker").addEventListener("change",event=>{
+    const selectedId=event.target.value;
+    activeFilter="all";
+    document.getElementById("cityFilter").value="all";
+    document.getElementById("search").value="";
+    if(!selectedId){ filterDays(); return; }
+    selectRouteForTripDay(selectedId);
+    filterDays();
+    setAllDays(false);
+    const selected=document.getElementById(selectedId);
+    selected?.classList.add("open");
+    selected?.querySelector(".day-head").setAttribute("aria-expanded","true");
+    selected?.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  function setAllDays(open){
+    document.querySelectorAll(".day").forEach(day=>{
+      day.classList.toggle("open",open);
+      day.querySelector(".day-head").setAttribute("aria-expanded",String(open));
+    });
+  }
+  document.getElementById("openPlan").addEventListener("click",()=>{
+    document.getElementById("days").scrollIntoView({behavior:"smooth",block:"start"});
+    document.getElementById("datePicker").focus({preventScroll:true});
+  });
+  document.getElementById("openTools").addEventListener("click",()=>{
+    document.getElementById("apps").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  document.getElementById("openToday").addEventListener("click",()=>{
+    const now=new Date(), target=days.find(d=>{
+      const dayNo=Number(d.date.replace(/\D/g,""));
+      return now.getFullYear()===2026 && now.getMonth()===11 && now.getDate()===dayNo;
+    }) || days[0];
+    setAllDays(false);
+    const el=document.getElementById(target.id); el.classList.add("open");
+    el.querySelector(".day-head").setAttribute("aria-expanded","true");
+    document.getElementById("datePicker").value=target.id;
+    selectRouteForTripDay(target.id);
+    el.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  document.getElementById("reset").addEventListener("click",()=>{
+    if(!confirm("Reset all plan and packing checkmarks?")) return;
+    Object.keys(localStorage).filter(k=>k.startsWith("japan-plan-v1:")).forEach(k=>localStorage.removeItem(k));
+    document.querySelectorAll('input[type="checkbox"]').forEach(c=>c.checked=false);
+    updateProgress(); updatePack(); updateApps(); updateUtilities();
+  });
+
+  renderDays(); updatePack();
+  if(location.hash){
+    const el=document.querySelector(location.hash);
+    if(el?.classList.contains("day")){ el.classList.add("open"); el.querySelector(".day-head").setAttribute("aria-expanded","true"); }
+  }
+  const nextDayByDate = () => {
+    const milestones = [
+      { at:new Date("2026-12-08T09:30:00-05:00"), day:"d1209", title:"Arrive YYZ Terminal 1", meta:"Tue Dec 8 · 09:30 · AC1 check-in" },
+      { at:new Date("2026-12-09T20:10:00+09:00"), day:"d1209", title:"Check in at teamLab Planets", meta:"Wed Dec 9 · 20:10 · entry 20:30–21:00" },
+      { at:new Date("2026-12-10T18:00:00+09:00"), day:"d1210", title:"Join the G Adventures group", meta:"Thu Dec 10 · 18:00 · bring passport" },
+      { at:new Date("2026-12-12T08:00:00+09:00"), day:"d1212", title:"Tokyo → Takayama train day", meta:"Sat Dec 12 · 08:00 · pack closed" },
+      { at:new Date("2026-12-20T06:40:00+09:00"), day:"d1220", title:"Board Nozomi 234 · car 12", meta:"Sun Dec 20 · Shin-Osaka 06:57" },
+      { at:new Date("2026-12-20T18:45:00+09:00"), day:"d1220", title:"AC10 departs NRT", meta:"Sun Dec 20 · 18:45 · arrive YYZ 16:45" }
+    ];
+    return milestones.find(item=>item.at > new Date()) || milestones[0];
+  };
+  const nextMilestone = nextDayByDate();
+  document.getElementById("nextTitle").textContent = nextMilestone.title;
+  document.getElementById("nextMeta").textContent = nextMilestone.meta;
+  document.getElementById("openNext").addEventListener("click",()=>{
+    setAllDays(false);
+    const el=document.getElementById(nextMilestone.day);
+    el?.classList.add("open");
+    el?.querySelector(".day-head").setAttribute("aria-expanded","true");
+    el?.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  </script>
+</body>
+</html>
